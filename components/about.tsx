@@ -32,8 +32,7 @@ export function About() {
                 I am a software engineer passionate about building scalable,
                 performant applications that solve real-world problems.
                 Currently based in Chicago, I recently completed my
-                Master&apos;s in Computer Science at Purdue University with a
-                3.8 GPA.
+                Master&apos;s in Computer Science at Purdue University.
               </p>
 
               <p className="text-foreground leading-relaxed mb-6">
