@@ -24,7 +24,7 @@ export function Header() {
         <nav className="flex items-center gap-3 sm:gap-4 md:gap-8 flex-wrap justify-center">
           <button
             onClick={() => scrollToSection("about")}
-            className={`text-xs sm:text-sm md:text-base transition-colors hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm px-1 ${
+            className={`text-xs sm:text-sm md:text-base transition-colors hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded-sm px-1 hidden lg:block ${
               activeSection === "about"
                 ? "text-primary"
                 : "text-muted-foreground"
