@@ -1,0 +1,194 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-size: var(--text-label);
+  line-height: var(--lh-label);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.button-primary {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+.button-secondary {
+  background: transparent;
+  border-color: var(--color-ink-2);
+  color: var(--color-ink);
+}
+
+.button:active {
+  background: var(--color-press);
+}
+
+.button-primary:active {
+  background: var(--color-ink-strong);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button-primary:hover {
+    background: var(--color-ink-strong);
+    border-color: var(--color-ink-strong);
+  }
+  .button-secondary:hover {
+    background: var(--color-press);
+  }
+}
+
+.copy-label {
+  display: inline-block;
+}
+
+.segmented {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  margin: 0;
+  padding: 3px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--color-well);
+  min-inline-size: 0;
+}
+
+.segmented label {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-segment);
+  font-size: var(--text-label);
+  line-height: var(--lh-label);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.segmented input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segmented label:has(input:checked) {
+  color: var(--color-canvas);
+}
+
+.segmented label:has(input:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.segmented-thumb {
+  position: absolute;
+  inset-block: 3px;
+  inset-inline-start: 3px;
+  inline-size: calc((100% - 6px) / 2);
+  border-radius: var(--radius-segment);
+  background: var(--color-ink);
+  pointer-events: none;
+}
+
+.segmented[data-count="3"] .segmented-thumb {
+  inline-size: calc((100% - 6px) / 3);
+}
+
+.segmented:has(label:nth-of-type(2) input:checked) .segmented-thumb {
+  transform: translateX(100%);
+}
+
+.segmented:has(label:nth-of-type(3) input:checked) .segmented-thumb {
+  transform: translateX(200%);
+}
+
+.segmented:not(:has(input:checked)) .segmented-thumb {
+  opacity: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .segmented label:not(:has(input:checked)):hover {
+    background: var(--color-press);
+  }
+}
+
+.appearance {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.appearance-legend {
+  padding: 0;
+  margin-block-end: var(--space-2);
+  font-size: var(--text-callout);
+  line-height: var(--lh-callout);
+  color: var(--color-ink-2);
+}
+
+.appearance .segmented {
+  display: grid;
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  background: var(--color-canvas);
+}
+
+.footer-side .appearance .segmented label:not(:has(input:checked)):hover {
+  background: var(--color-press);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition:
+      background-color var(--dur-hover) var(--ease-out),
+      border-color var(--dur-hover) var(--ease-out),
+      transform var(--dur-press) var(--ease-out);
+  }
+  .button:active {
+    transform: scale(0.97);
+  }
+  .segmented-thumb {
+    transition:
+      transform var(--dur-select) var(--ease-out),
+      opacity var(--dur-fade) var(--ease-out);
+  }
+  .segmented label {
+    transition:
+      background-color var(--dur-hover) var(--ease-out),
+      color var(--dur-hover) var(--ease-out);
+  }
+  .copy-label {
+    transition: opacity var(--dur-fade) var(--ease-out);
+    @starting-style {
+      opacity: 0;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .segmented-thumb {
+    background: Highlight;
+  }
+  .segmented label:has(input:checked) {
+    color: HighlightText;
+  }
+}
