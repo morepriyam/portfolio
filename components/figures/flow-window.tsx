@@ -2,24 +2,18 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 
-/*
-  A model of one upload stream, not a packet capture.
-  The link carries 20 MB/s. Data moves in 64 KB blocks. The sender may have
-  at most `window` bytes unacknowledged; the receiver's WINDOW_UPDATE for a
-  block arrives one round trip after the block was sent.
-*/
-
-const LINK = 20e6; // bytes per second
-const BLOCK = 65536; // bytes
-const SEND = BLOCK / LINK; // seconds to put one block on the wire
-const SLOW = 10; // animation runs 10 times slower than real time
+const LINK = 20e6;
+const BLOCK = 65536;
+const SEND = BLOCK / LINK;
+const SLOW = 10;
 
 const MODES = {
-  h2: { label: "HTTP/2 before the fix", window: 65536, note: "64 KB window" },
-  fix: { label: "HTTP/2 after the fix", window: 4 * 1024 * 1024, note: "4 MB buffers" },
-  h1: { label: "HTTP/1.1", window: Infinity, note: "TCP window grows" },
+  h2: { label: "HTTP/2 before the fix", window: 65536 },
+  fix: { label: "HTTP/2 after the fix", window: 4 * 1024 * 1024 },
+  h1: { label: "HTTP/1.1", window: Infinity },
 } as const;
 type Mode = keyof typeof MODES;
+const MODE_KEYS = Object.keys(MODES) as Mode[];
 
 function sendTime(k: number, w: number, rtt: number) {
   if (!Number.isFinite(w) || w * SEND >= rtt) return k * SEND;
@@ -36,6 +30,11 @@ function fmtDuration(s: number) {
   const m = Math.floor(s / 60);
   const r = Math.round(s % 60);
   return `${m} min ${r.toString().padStart(2, "0")} s`;
+}
+
+function fmtBusy(busy: number) {
+  if (busy >= 0.995) return "100%";
+  return `${(busy * 100).toFixed(busy < 0.1 ? 1 : 0)}%`;
 }
 
 const W = 600;
@@ -81,9 +80,8 @@ export function FlowWindow() {
     };
   }, [playing]);
 
-  // Blocks in flight and window updates on their way back.
   const half = rtt / 2;
-    const data: number[] = [];
+  const data: number[] = [];
   const acks: number[] = [];
   const burst = Number.isFinite(blocks) && blocks * SEND < rtt;
   const from = burst
@@ -97,17 +95,17 @@ export function FlowWindow() {
     else if (age < rtt && burst) acks.push(SPAN - 5 - ((age - half) / half) * (SPAN - 10));
   }
 
-  // One second of sender activity.
   const rounds = Math.ceil(1 / rtt);
   const sendPerRound = Number.isFinite(blocks) ? Math.min(rtt, blocks * SEND) : rtt;
 
   return (
     <div className="flow" ref={box}>
-      <div className="controls">
-        <fieldset>
-          <legend>Protocol</legend>
-          <div className="seg">
-            {(Object.keys(MODES) as Mode[]).map((m) => (
+      <div className="flow-controls">
+        <fieldset className="flow-field">
+          <legend className="flow-legend">Protocol</legend>
+          <div className="segmented" data-count={MODE_KEYS.length} data-stack="">
+            <span className="segmented-thumb" aria-hidden="true" />
+            {MODE_KEYS.map((m) => (
               <label key={m}>
                 <input
                   type="radio"
@@ -116,13 +114,13 @@ export function FlowWindow() {
                   checked={mode === m}
                   onChange={() => setMode(m)}
                 />
-                {MODES[m].label}
+                <span>{MODES[m].label}</span>
               </label>
             ))}
           </div>
         </fieldset>
-        <div>
-          <label htmlFor={`${id}-rtt`} className="muted" style={{ fontSize: "0.95rem" }}>
+        <div className="flow-field">
+          <label htmlFor={`${id}-rtt`} className="flow-legend">
             Round-trip time between phone and proxy
           </label>
           <div className="rtt">
@@ -148,38 +146,38 @@ export function FlowWindow() {
               burst ? "and window updates moving back" : "in a continuous stream"
             }.`}
           </title>
-          <line x1="0" x2={SPAN} y1="10" y2="10" stroke="var(--rule)" />
-          <line x1="0" x2={SPAN} y1="32" y2="32" stroke="var(--rule)" strokeDasharray="2 4" />
+          <line x1="0" x2={SPAN} y1="10" y2="10" className="lane-line" />
+          <line x1="0" x2={SPAN} y1="32" y2="32" className="lane-line" strokeDasharray="2 4" />
           {data.map((x, i) => (
-            <rect key={`d${i}`} x={x - 5} y="3" width="10" height="14" rx="1.5" fill="var(--pen)" />
+            <rect key={`d${i}`} x={x - 5} y="3" width="10" height="14" rx="1.5" className="lane-data" />
           ))}
           {acks.map((x, i) => (
-            <circle key={`a${i}`} cx={x} cy="32" r="4.5" fill="var(--paper)" stroke="var(--graphite)" strokeWidth="1.5" />
+            <circle key={`a${i}`} cx={x} cy="32" r="4.5" strokeWidth="1.5" className="lane-ack" />
           ))}
         </svg>
         <span>Proxy</span>
       </div>
       <p className="key">
-        Blue blocks are data, 64 KB each.{" "}
+        Filled blocks are data, 64 KB each.{" "}
         {burst
           ? "Circles are window updates: the proxy telling the phone it may send more."
           : "The window is large enough that the phone never has to stop."}
       </p>
 
-      <svg viewBox={`0 0 ${W} 22`} className="strip" role="img" aria-labelledby={`${id}-sec`}>
+      <svg viewBox={`0 0 ${W} 22`} className="second" role="img" aria-labelledby={`${id}-sec`}>
         <title id={`${id}-sec`}>
           {`One second of the sender's time: sending ${Math.round(busy * 100)} percent of the time, waiting the rest.`}
         </title>
-        <rect x="0" y="0" width={W} height="22" fill="var(--wash)" stroke="var(--rule)" />
+        <rect x="0" y="0" width={W} height="22" className="second-ground" />
         {Array.from({ length: rounds }, (_, i) => {
           const x = i * rtt * W;
           const w = Math.max(1.5, Math.min(sendPerRound, 1 - i * rtt) * W);
-          return <rect key={i} x={x} y="0" width={w} height="22" fill="var(--pen)" />;
+          return <rect key={i} x={x} y="0" width={w} height="22" className="second-send" />;
         })}
       </svg>
       <p className="axis">
         <span>0</span>
-        <span>One second of the upload: blue is sending, grey is waiting</span>
+        <span>One second of the upload: filled is sending, empty is waiting</span>
         <span>1 s</span>
       </p>
 
@@ -190,18 +188,17 @@ export function FlowWindow() {
         </div>
         <div>
           <dt>Sender busy</dt>
-          <dd>{busy >= 0.995 ? "100%" : `${(busy * 100).toFixed(busy < 0.1 ? 1 : 0)}%`}</dd>
+          <dd>{fmtBusy(busy)}</dd>
         </div>
         <div>
           <dt>100 MB takes</dt>
           <dd>{fmtDuration(upload)}</dd>
         </div>
       </dl>
-      <p style={{ margin: "0.75rem 0 0" }}>
+      <p className="flow-play">
         <button
           type="button"
-          className="copy"
-          style={{ marginLeft: "-0.25rem" }}
+          className="button button-secondary"
           onClick={() => setPlaying((p) => !p)}
         >
           {playing ? "Pause animation" : "Play animation"}
