@@ -18,7 +18,14 @@ export function imageAttrs(
   sizes: string,
   priority?: boolean,
 ): ImageAttrs {
-  const { props } = getImageProps({ src, alt, sizes, priority, quality: 80 });
+  const { props } = getImageProps({
+    src,
+    alt,
+    sizes,
+    priority,
+    fetchPriority: priority ? "high" : undefined,
+    quality: 80,
+  });
   return {
     src: props.src,
     srcSet: props.srcSet,

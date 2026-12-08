@@ -16,6 +16,9 @@ html.dark {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
   margin: 0;
   overflow-x: clip;
   font-family: var(--font-ui);
@@ -62,6 +65,10 @@ p {
 ul,
 ol {
   margin: 0;
+}
+
+main {
+  flex: 1 0 auto;
 }
 
 strong {
@@ -132,7 +139,7 @@ pre {
   z-index: 10;
   display: inline-flex;
   align-items: center;
-  min-block-size: 44px;
+  min-block-size: var(--target-min);
   padding-inline: var(--space-4);
   border-radius: var(--radius-control);
   background: var(--color-ink);
@@ -149,7 +156,6 @@ pre {
   outline-offset: 2px;
 }
 
-.tabular,
 time {
   font-variant-numeric: tabular-nums;
 }
@@ -162,8 +168,16 @@ time {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
   a {
     transition: text-decoration-color var(--dur-hover) var(--ease-out);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--dur-select);
+    animation-timing-function: var(--ease-out);
   }
 }
 

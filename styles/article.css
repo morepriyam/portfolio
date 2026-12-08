@@ -10,6 +10,10 @@
   max-inline-size: var(--wide);
 }
 
+.article > .stage-figure {
+  max-inline-size: var(--stage-max);
+}
+
 .article > * + * {
   margin-block-start: var(--space-5);
 }
@@ -20,8 +24,10 @@
 
 .article > * + .figure,
 .article > * + .wide,
+.article > * + .stage-figure,
 .article > .figure + *,
 .article > .wide + *,
+.article > .stage-figure + *,
 .article > .article-head + * {
   margin-block-start: var(--space-7);
 }
@@ -126,6 +132,10 @@ td.r {
   white-space: nowrap;
 }
 
+thead th.r {
+  white-space: normal;
+}
+
 .table-note {
   font-size: var(--text-callout);
   line-height: var(--lh-callout);
@@ -143,4 +153,19 @@ td.r {
 
 .sources li {
   overflow-wrap: anywhere;
+}
+
+@media (max-width: 359px) {
+  .table-wrap {
+    padding-inline: var(--space-3);
+  }
+
+  th,
+  td {
+    padding-inline-end: var(--space-2);
+  }
+
+  pre {
+    font-size: var(--text-caption);
+  }
 }

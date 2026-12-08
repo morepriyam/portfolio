@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Footer } from "@/components/chrome/footer";
 import { Masthead } from "@/components/chrome/masthead";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (

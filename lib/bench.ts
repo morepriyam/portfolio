@@ -18,7 +18,7 @@ export const iphone: readonly BenchRow[] = [
   { draft: "12 awkward imports (HDR, Opus, 120 fps)", a: 15.8, b: 17.5 },
 ];
 
-export type SyncRow = { draft: string; editor: string; rnvt: string };
+type SyncRow = { draft: string; editor: string; rnvt: string };
 
 export const sync: readonly SyncRow[] = [
   { draft: "Join of 4 clips", editor: "0.0 ms", rnvt: "32.0 ms" },

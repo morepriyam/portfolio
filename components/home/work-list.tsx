@@ -1,17 +1,19 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
+import { ExtLink } from "@/components/chrome/ext-link";
+import { RichText } from "@/components/chrome/rich-text";
 import { MiniBars } from "@/components/figures/mini-bars";
+import { SectionHead } from "@/components/home/section-head";
 import type { WorkItem } from "@/lib/home";
+import type { Rich } from "@/lib/rich";
 
-type WorkListProps = { items: readonly WorkItem[]; also: ReactNode };
+type WorkListProps = { items: readonly WorkItem[]; also: Rich };
 
 function RowLink({ item }: { item: WorkItem }) {
   if (item.external) {
     return (
-      <a href={item.href} className="row-link" target="_blank" rel="noopener noreferrer">
+      <ExtLink href={item.href} className="row-link">
         {item.title}
-        <span className="sr-only"> (opens in a new tab)</span>
-      </a>
+      </ExtLink>
     );
   }
   return (
@@ -21,21 +23,33 @@ function RowLink({ item }: { item: WorkItem }) {
   );
 }
 
+function When({ item }: { item: WorkItem }) {
+  if (item.datetime) {
+    return (
+      <time className="when" dateTime={item.datetime}>
+        {item.when}
+      </time>
+    );
+  }
+  return <span className="when">{item.when}</span>;
+}
+
 export function WorkList({ items, also }: WorkListProps) {
   return (
     <section id="work" className="section work" aria-labelledby="work-h">
-      <h2 id="work-h">Selected work</h2>
+      <SectionHead
+        id="work-h"
+        title="Selected work"
+        intro="Two case studies, a write-up and two repositories, with the measurements and code behind them."
+      />
       <ul className="grouped work-rows">
         {items.map((item) => (
           <li className="row work-row" key={item.href} data-chart={item.chart ? "" : undefined}>
-            <p className="when">
-              <time>{item.when}</time>
-              <span className="kind">{item.kind}</span>
-            </p>
+            <When item={item} />
+            <span className="kind">{item.kind}</span>
             <div className="work-main">
-              <h3 className="what" translate={item.title === "pulse-editor" ? "no" : undefined}>
+              <h3 className="what" translate={item.noTranslate ? "no" : undefined}>
                 <RowLink item={item} />
-                <span className="kind kind-inline">{item.kind}</span>
               </h3>
               <p className="desc">{item.desc}</p>
             </div>
@@ -43,7 +57,9 @@ export function WorkList({ items, also }: WorkListProps) {
           </li>
         ))}
       </ul>
-      <p className="also">{also}</p>
+      <p className="also">
+        <RichText value={also} />
+      </p>
     </section>
   );
 }

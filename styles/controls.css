@@ -2,7 +2,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-block-size: 44px;
+  min-block-size: var(--target-min);
   padding-inline: var(--space-5);
   border: 1px solid transparent;
   border-radius: var(--radius-control);
@@ -48,14 +48,28 @@
   display: inline-block;
 }
 
+.segmented-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.field-label {
+  display: block;
+  padding: 0;
+  margin-block-end: var(--space-2);
+  font-size: var(--text-callout);
+  line-height: var(--lh-callout);
+  color: var(--color-ink-2);
+}
+
 .segmented {
   position: relative;
   display: inline-grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  margin: 0;
-  padding: 3px;
-  border: 0;
+  padding: var(--segment-inset);
   border-radius: var(--radius-control);
   background: var(--color-well);
   min-inline-size: 0;
@@ -67,7 +81,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-block-size: 44px;
+  min-block-size: var(--target-min);
   padding-inline: var(--space-4);
   border-radius: var(--radius-segment);
   font-size: var(--text-label);
@@ -100,16 +114,12 @@
 
 .segmented-thumb {
   position: absolute;
-  inset-block: 3px;
-  inset-inline-start: 3px;
-  inline-size: calc((100% - 6px) / 2);
+  inset-block: var(--segment-inset);
+  inset-inline-start: var(--segment-inset);
+  inline-size: calc((100% - 2 * var(--segment-inset)) / var(--count, 2));
   border-radius: var(--radius-segment);
   background: var(--color-ink);
   pointer-events: none;
-}
-
-.segmented[data-count="3"] .segmented-thumb {
-  inline-size: calc((100% - 6px) / 3);
 }
 
 .segmented:has(label:nth-of-type(2) input:checked) .segmented-thumb {
@@ -128,21 +138,6 @@
   .segmented label:not(:has(input:checked)):hover {
     background: var(--color-press);
   }
-}
-
-.appearance {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-inline-size: 0;
-}
-
-.appearance-legend {
-  padding: 0;
-  margin-block-end: var(--space-2);
-  font-size: var(--text-callout);
-  line-height: var(--lh-callout);
-  color: var(--color-ink-2);
 }
 
 .appearance .segmented {

@@ -7,7 +7,7 @@ import type { ImageAttrs } from "@/lib/media";
 
 export type ScreenId = "recorder" | "captions" | "models" | "drafts";
 
-export type Screen = {
+type Screen = {
   id: ScreenId;
   title: string;
   caption: string;
@@ -52,7 +52,7 @@ export const screens: Record<ScreenId, Screen> = {
     id: "drafts",
     title: "Drafts",
     caption:
-      "Drafts, each with its clip count and length, kept in an offline-first SQLite library on the phone.",
+      "Drafts, each with its clip count and length, in an offline-first SQLite library.",
     image: drafts,
     alt: "Pulse home screen in dark mode: a list of video drafts, each with its clip count and length.",
   },

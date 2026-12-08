@@ -3,7 +3,7 @@ import graduation from "@/media/priyam-graduation.jpg";
 import { imageAttrs } from "@/lib/media";
 
 export function PhotoPair() {
-  const left = imageAttrs(portrait, "Priyam More in a suit, smiling", "(min-width: 1024px) 260px, 45vw");
+  const left = imageAttrs(portrait, "Priyam More in a suit, smiling", "(min-width: 1024px) 260px, 55vw");
   const right = imageAttrs(
     graduation,
     "Priyam More at his M.S. graduation, holding up his cap",

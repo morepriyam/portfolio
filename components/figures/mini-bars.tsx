@@ -1,23 +1,10 @@
-type Bar = {
-  label: string;
-  value: number;
-  upTo?: number;
-  text: string;
-  tone: "strong" | "muted";
-};
-
-export type MiniBarsProps = {
-  title: string;
-  caption: string;
-  max: number;
-  bars: readonly Bar[];
-};
+import type { BarChart } from "@/lib/charts";
 
 function percent(value: number, max: number) {
   return `${(value / max) * 100}%`;
 }
 
-export function MiniBars({ title, caption, max, bars }: MiniBarsProps) {
+export function MiniBars({ title, caption, max, bars }: BarChart) {
   return (
     <figure className="minibars" aria-label={title}>
       <figcaption>{caption}</figcaption>

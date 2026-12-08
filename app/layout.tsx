@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Golos_Text } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { Analytics } from "@vercel/analytics/next";
+import { palette } from "@/lib/palette";
 import { site } from "@/lib/site";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
@@ -41,14 +42,19 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FAFAFB" },
-    { media: "(prefers-color-scheme: dark)", color: "#16171A" },
+    { media: "(prefers-color-scheme: light)", color: palette.canvas },
+    { media: "(prefers-color-scheme: dark)", color: palette.canvasDark },
   ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={sans.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={sans.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <body>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <a className="skip" href="#main">

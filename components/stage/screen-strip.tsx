@@ -27,21 +27,14 @@ export function ScreenStrip({ screens }: ScreenStripProps) {
   }, []);
 
   const select = useCallback(
-    (index: number, options: { instant?: boolean; writeHash?: boolean } = {}) => {
+    (index: number, instant = false) => {
       const viewfinder = list.current;
-      const screen = screens[index];
-      if (!viewfinder || !screen) return;
+      if (!viewfinder || !screens[index]) return;
       setActive(index);
       const left = offsetOf(index);
       if (Math.abs(viewfinder.scrollLeft - left) > 1) {
         pending.current = index;
-        viewfinder.scrollTo({
-          left,
-          behavior: options.instant || prefersReducedMotion() ? "auto" : "smooth",
-        });
-      }
-      if (options.writeHash !== false) {
-        history.replaceState(null, "", `#screen-${screen.id}`);
+        viewfinder.scrollTo({ left, behavior: instant || prefersReducedMotion() ? "auto" : "smooth" });
       }
     },
     [offsetOf, screens],
@@ -61,11 +54,7 @@ export function ScreenStrip({ screens }: ScreenStripProps) {
         if (index === pending.current) pending.current = null;
         return;
       }
-      setActive((current) => {
-        if (current === index) return current;
-        history.replaceState(null, "", `#screen-${screens[index].id}`);
-        return index;
-      });
+      setActive(index);
     };
 
     const onScroll = () => {
@@ -86,15 +75,10 @@ export function ScreenStrip({ screens }: ScreenStripProps) {
   }, [offsetOf, screens]);
 
   useEffect(() => {
-    const fromHash = () => {
-      const match = /^#screen-(.+)$/.exec(window.location.hash);
-      if (!match) return;
-      const index = screens.findIndex((screen) => screen.id === match[1]);
-      if (index >= 0) select(index, { instant: true, writeHash: false });
-    };
-    fromHash();
-    window.addEventListener("hashchange", fromHash);
-    return () => window.removeEventListener("hashchange", fromHash);
+    const match = /^#screen-(.+)$/.exec(window.location.hash);
+    if (!match) return;
+    const index = screens.findIndex((screen) => screen.id === match[1]);
+    if (index > 0) select(index, true);
   }, [screens, select]);
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -115,12 +99,11 @@ export function ScreenStrip({ screens }: ScreenStripProps) {
   const current = screens[active];
 
   return (
-    <div className="stage" data-active={active}>
+    <div className="stage" style={{ "--active": active }}>
       <ul className="viewfinder" tabIndex={0} aria-label="Pulse screens" ref={list}>
         {screens.map((screen, index) => (
           <li
             key={screen.id}
-            id={`screen-${screen.id}`}
             className="slide"
             ref={(node) => {
               slides.current[index] = node;

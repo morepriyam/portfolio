@@ -37,7 +37,14 @@ export default function PulseEditor() {
 
         <InfoList
           rows={[
-            { term: "Code", detail: <ExtLink href={REPO}>morepriyam/pulse-editor</ExtLink> },
+            {
+              term: "Code",
+              detail: (
+                <ExtLink href={REPO} className="info-link">
+                  morepriyam/pulse-editor
+                </ExtLink>
+              ),
+            },
             { term: "iOS", detail: "AVFoundation" },
             { term: "Android", detail: "Media3 Transformer" },
             { term: "Bridge", detail: "Nitro Modules, typed from TypeScript" },

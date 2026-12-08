@@ -12,6 +12,7 @@
   --color-on-stage-2: #a1a3ab;
   --color-stage-ring: transparent;
   --color-trim: #f7c600;
+  --color-screen-edge: rgb(255 255 255 / 0.16);
   --color-focus: var(--color-ink);
 
   --font-ui: var(--font-golos), system-ui, sans-serif;
@@ -20,6 +21,9 @@
   --text-display: clamp(2.5rem, 1.6rem + 4vw, 4rem);
   --text-article: 2rem;
   --lh-article: 1.1;
+  --text-section: 1.75rem;
+  --lh-section: 1.1429;
+  --track-section: -0.02em;
   --text-title1: 1.5rem;
   --lh-title1: 1.1667;
   --text-title2: 1.25rem;
@@ -27,7 +31,7 @@
   --text-lead: 1.125rem;
   --lh-lead: 1.4444;
   --text-body: 1.0625rem;
-  --lh-body: 1.5294;
+  --lh-body: 1.6;
   --text-callout: 0.9375rem;
   --lh-callout: 1.4667;
   --text-label: 0.9375rem;
@@ -47,6 +51,7 @@
   --space-10: 64px;
   --space-11: 96px;
   --section-gap: var(--space-10);
+  --section-head-gap: var(--space-6);
   --row-pad-block: var(--space-4);
   --row-pad-inline: var(--space-4);
 
@@ -57,17 +62,31 @@
   --radius-thumb: 6px;
   --radius-frame: 9px;
 
+  --target-min: 44px;
+  --segment-inset: 3px;
+
+  --slide-w: 152px;
+  --slide-w-wide: 188px;
+  --thumb-w: 48px;
+  --thumb-h: 80px;
+  --thumb-slot: 60px;
+  --strip-gap: var(--space-2);
+  --frame-border: 3px;
+
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur-press: 100ms;
   --dur-hover: 120ms;
   --dur-fade: 150ms;
   --dur-select: 220ms;
+  --dur-enter: 400ms;
+  --stagger: 80ms;
 
   --container: 70rem;
   --gutter: 20px;
-  --measure: 40rem;
+  --measure: 38rem;
   --measure-lead: 34rem;
   --wide: 52rem;
+  --stage-max: 40rem;
   --grid-gap: 24px;
 }
 
@@ -87,6 +106,8 @@ html.dark {
   :root {
     --text-article: clamp(2rem, 1.55rem + 1.8vw, 2.75rem);
     --lh-article: 1.08;
+    --text-section: 2rem;
+    --lh-section: 1.125;
     --text-title1: 1.75rem;
     --lh-title1: 1.1429;
     --text-lead: 1.25rem;
@@ -101,6 +122,10 @@ html.dark {
   :root {
     --gutter: 40px;
     --section-gap: var(--space-11);
+    --section-head-gap: var(--space-7);
+    --text-section: clamp(1.75rem, 1rem + 1.6vw, 2.5rem);
+    --lh-section: 1.1;
+    --track-section: -0.025em;
   }
 }
 

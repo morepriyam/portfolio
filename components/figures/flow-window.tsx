@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { Segmented } from "@/components/controls/segmented";
 
 const LINK = 20e6;
 const BLOCK = 65536;
@@ -13,7 +14,10 @@ const MODES = {
   h1: { label: "HTTP/1.1", window: Infinity },
 } as const;
 type Mode = keyof typeof MODES;
-const MODE_KEYS = Object.keys(MODES) as Mode[];
+const MODE_OPTIONS = (Object.keys(MODES) as Mode[]).map((value) => ({
+  value,
+  label: MODES[value].label,
+}));
 
 function sendTime(k: number, w: number, rtt: number) {
   if (!Number.isFinite(w) || w * SEND >= rtt) return k * SEND;
@@ -39,12 +43,14 @@ function fmtBusy(busy: number) {
 
 const W = 600;
 const SPAN = 300;
+const STILL = 0.45;
+const MIN_SEND = 6;
 
 export function FlowWindow() {
   const [mode, setMode] = useState<Mode>("h2");
   const [rttMs, setRttMs] = useState(100);
   const [playing, setPlaying] = useState(true);
-  const [t, setT] = useState(0.0021);
+  const [t, setT] = useState<number | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const id = useId();
 
@@ -70,7 +76,7 @@ export function FlowWindow() {
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
-      if (visible) setT((x) => (x + dt / SLOW) % 60);
+      if (visible) setT((x) => ((x ?? STILL * rtt) + dt / SLOW) % 60);
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -78,18 +84,19 @@ export function FlowWindow() {
       cancelAnimationFrame(raf);
       io.disconnect();
     };
-  }, [playing]);
+  }, [playing, rtt]);
 
+  const at = t ?? STILL * rtt;
   const half = rtt / 2;
   const data: number[] = [];
   const acks: number[] = [];
   const burst = Number.isFinite(blocks) && blocks * SEND < rtt;
   const from = burst
-    ? Math.max(0, (Math.floor(t / rtt) - 1) * blocks)
-    : Math.max(0, Math.floor((t - rtt) / SEND));
-  const to = burst ? (Math.floor(t / rtt) + 1) * blocks : Math.floor(t / SEND) + 1;
+    ? Math.max(0, (Math.floor(at / rtt) - 1) * blocks)
+    : Math.max(0, Math.floor((at - rtt) / SEND));
+  const to = burst ? (Math.floor(at / rtt) + 1) * blocks : Math.floor(at / SEND) + 1;
   for (let k = from; k <= to; k++) {
-    const age = t - sendTime(k, blocks, rtt);
+    const age = at - sendTime(k, blocks, rtt);
     if (age < 0) continue;
     if (age < half) data.push(5 + (age / half) * (SPAN - 10));
     else if (age < rtt && burst) acks.push(SPAN - 5 - ((age - half) / half) * (SPAN - 10));
@@ -101,26 +108,17 @@ export function FlowWindow() {
   return (
     <div className="flow" ref={box}>
       <div className="flow-controls">
-        <fieldset className="flow-field">
-          <legend className="flow-legend">Protocol</legend>
-          <div className="segmented" data-count={MODE_KEYS.length} data-stack="">
-            <span className="segmented-thumb" aria-hidden="true" />
-            {MODE_KEYS.map((m) => (
-              <label key={m}>
-                <input
-                  type="radio"
-                  name={`${id}-mode`}
-                  value={m}
-                  checked={mode === m}
-                  onChange={() => setMode(m)}
-                />
-                <span>{MODES[m].label}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-        <div className="flow-field">
-          <label htmlFor={`${id}-rtt`} className="flow-legend">
+        <Segmented
+          name={`${id}-mode`}
+          legend="Protocol"
+          showLegend
+          stack
+          options={MODE_OPTIONS}
+          value={mode}
+          onValueChange={setMode}
+        />
+        <div>
+          <label htmlFor={`${id}-rtt`} className="field-label">
             Round-trip time between phone and proxy
           </label>
           <div className="rtt">
@@ -171,13 +169,13 @@ export function FlowWindow() {
         <rect x="0" y="0" width={W} height="22" className="second-ground" />
         {Array.from({ length: rounds }, (_, i) => {
           const x = i * rtt * W;
-          const w = Math.max(1.5, Math.min(sendPerRound, 1 - i * rtt) * W);
+          const w = Math.max(MIN_SEND, Math.min(sendPerRound, 1 - i * rtt) * W);
           return <rect key={i} x={x} y="0" width={w} height="22" className="second-send" />;
         })}
       </svg>
       <p className="axis">
         <span>0</span>
-        <span>One second of the upload: filled is sending, empty is waiting</span>
+        <span className="axis-label">One second of the upload: filled is sending, empty is waiting</span>
         <span>1 s</span>
       </p>
 

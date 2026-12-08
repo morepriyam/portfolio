@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 type FigureProps = {
-  n?: number;
+  n: number;
   wide?: boolean;
   caption: ReactNode;
   note?: string;
@@ -13,7 +13,7 @@ export function Figure({ n, wide = false, caption, note, children }: FigureProps
     <figure className={wide ? "figure wide" : "figure"}>
       {children}
       <figcaption>
-        {n ? <span className="label">Figure {n}.</span> : null} {caption}
+        <span className="label">Figure {n}.</span> {caption}
         {note ? <span className="note">{note}</span> : null}
       </figcaption>
     </figure>

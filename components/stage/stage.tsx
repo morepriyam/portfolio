@@ -18,7 +18,7 @@ export function Stage({ screens: ids, priority = false, caption, label }: StageP
       id,
       title: screen.title,
       caption: screen.caption,
-      shot: imageAttrs(screen.image, screen.alt, "(min-width: 640px) 188px, 176px", priority && index === 0),
+      shot: imageAttrs(screen.image, screen.alt, "188px", priority && index === 0),
       thumb: imageAttrs(screen.image, "", "48px"),
     };
   });

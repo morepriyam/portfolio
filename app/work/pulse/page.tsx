@@ -39,19 +39,17 @@ export default function Pulse() {
           </p>
         </header>
 
-        <div className="wide">
-          <Stage
-            screens={["drafts", "recorder", "captions"]}
-            label="Figure 1."
-            caption={
-              <>
-                The drafts list, the recorder and the captions editor, from my screenshots for the
-                app’s website. The demo footage is <cite>Big Buck Bunny</cite> (Blender Foundation,
-                CC BY 3.0).
-              </>
-            }
-          />
-        </div>
+        <Stage
+          screens={["captions", "recorder", "drafts"]}
+          label="Figure 1."
+          caption={
+            <>
+              The captions editor, the recorder and the drafts list, from my screenshots for the
+              app’s website. The demo footage is <cite>Big Buck Bunny</cite> (Blender Foundation, CC
+              BY 3.0).
+            </>
+          }
+        />
 
         <h2>The app</h2>
         <p>
@@ -130,7 +128,14 @@ export default function Pulse() {
                 </>
               ),
             },
-            { term: "App code", detail: <ExtLink href={PULSE}>mieweb/pulse</ExtLink> },
+            {
+              term: "App code",
+              detail: (
+                <ExtLink href={PULSE} className="info-link">
+                  mieweb/pulse
+                </ExtLink>
+              ),
+            },
           ]}
         />
       </main>
