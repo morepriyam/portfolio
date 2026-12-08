@@ -23,9 +23,13 @@ export function Story({ entries }: { entries: readonly StoryEntry[] }) {
         intro="Where I started, what I built along the way, and what I’m looking for now."
       />
       <div className="story-col">
-        <ol className="story">
+        <ol className="story" role="list">
           {entries.map((entry) => (
-            <li key={entry.title} className="story-step" data-now={entry.now ? "" : undefined}>
+            <li
+              key={entry.title}
+              className={entry.now ? "story-step glass" : "story-step"}
+              data-now={entry.now ? "" : undefined}
+            >
               <When entry={entry} />
               <h3 className="story-title">{entry.title}</h3>
               <p className="story-summary">

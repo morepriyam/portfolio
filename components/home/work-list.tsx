@@ -13,9 +13,15 @@ type WorkListProps = { items: readonly WorkItem[]; also: Rich };
 function RowLink({ item }: { item: WorkItem }) {
   if (item.external) {
     return (
-      <ExtLink href={item.href} className="row-link">
+      <a
+        href={item.href}
+        className="row-link"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-describedby="newtab-hint"
+      >
         {item.title}
-      </ExtLink>
+      </a>
     );
   }
   return (
@@ -38,7 +44,7 @@ function When({ item }: { item: WorkItem }) {
 
 function SubLinks({ links }: { links: readonly WorkLink[] }) {
   return (
-    <ul className="work-links">
+    <ul className="work-links" role="list">
       {links.map((link) => (
         <li key={link.href}>
           <ExtLink href={link.href} className="work-sublink">
@@ -59,12 +65,15 @@ function Aside({ item }: { item: WorkItem }) {
 export function WorkList({ items, also }: WorkListProps) {
   return (
     <section id="work" className="section work" aria-labelledby="work-h">
+      <span id="newtab-hint" hidden>
+        opens in a new tab
+      </span>
       <SectionHead
         id="work-h"
         title="Selected work"
         intro="Five things I built, each with the screens, numbers or code to back it up."
       />
-      <ul className="grouped glass work-rows">
+      <ul className="grouped glass work-rows" role="list">
         {items.map((item) => (
           <li
             className="row work-row"

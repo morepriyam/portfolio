@@ -15,9 +15,10 @@ export function WorkVisual({ visual }: { visual: Visual }) {
   }
   return (
     <div className="work-visual work-phones">
-      {visual.shots.map((item) => {
+      {visual.shots.map((item, index) => {
         const shot = imageAttrs(item.image, item.alt, phoneSizes);
-        return <img key={item.alt} {...shot} alt={shot.alt} loading="lazy" decoding="async" />;
+        const alt = index === 0 ? visual.alt : "";
+        return <img key={item.alt} {...shot} alt={alt} loading="lazy" decoding="async" />;
       })}
     </div>
   );

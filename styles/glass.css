@@ -90,6 +90,10 @@ body::before {
   }
 }
 
+html.dark .nav {
+  background: rgb(33 35 39 / 0.74);
+}
+
 html.dark .stage {
   background:
     radial-gradient(30rem 22rem at 100% 0%, rgb(247 198 0 / 0.1), transparent 70%),

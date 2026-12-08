@@ -44,7 +44,7 @@ export const screens: Record<ScreenId, Screen> = {
     id: "models",
     title: "Models",
     caption:
-      "Four speech models to pick from. They run on the phone, so speech never leaves it.",
+      "Four speech models to pick from. They run on the phone, so captions need no cloud service.",
     image: models,
     alt: "Pulse on-device AI sheet: four Whisper speech models to choose from, with their sizes, for captions that never leave the phone.",
   },

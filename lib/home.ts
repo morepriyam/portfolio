@@ -12,7 +12,7 @@ export type WorkShot = { image: StaticImageData; alt: string };
 
 export type WorkVisual =
   | { kind: "window"; shot: WorkShot }
-  | { kind: "phones"; shots: readonly WorkShot[] };
+  | { kind: "phones"; alt: string; shots: readonly WorkShot[] };
 
 export type WorkLink = { label: string; href: string };
 
@@ -53,6 +53,7 @@ export const workItems: readonly WorkItem[] = [
     desc: "The app I led at MIE, and the self-hosted video server behind it that I designed for my M.S. thesis.",
     visual: {
       kind: "phones",
+      alt: "Three Pulse screens: the drafts list, the recorder and the captions editor.",
       shots: [
         {
           image: pulseDrafts,
@@ -84,12 +85,15 @@ export const workItems: readonly WorkItem[] = [
     desc: "A video engine for React Native in Swift and Kotlin, with no FFmpeg. It replaced Pulse’s old editor and joins 20 clips in under 6 seconds on the phone.",
     chart: {
       title:
-        "pulse-editor took 8.6 seconds and RNVT took 23.2 seconds to join 20 clips on a Galaxy S24 Ultra, debug build. A release build of pulse-editor takes 5.8 seconds.",
-      caption: "Join 20 clips on a Galaxy S24 Ultra, debug build. A release build takes 5.8 s.",
+        "Joining 20 clips, debug builds. On a Galaxy S24 Ultra pulse-editor took 8.6 seconds and RNVT took 23.2. On an iPhone 17 Pro Max pulse-editor took 1.6 seconds and RNVT took 1.2, because pulse-editor re-encodes the audio to keep joins in sync.",
+      caption:
+        "Join 20 clips, debug builds. On the iPhone it is slower, because it re-encodes audio to keep joins in sync.",
       max: 23.2,
       bars: [
-        { label: "pulse-editor", value: 8.6, text: "8.6 s", tone: "strong" },
-        { label: "RNVT (FFmpeg)", value: 23.2, text: "23.2 s", tone: "muted" },
+        { label: "Galaxy S24 Ultra, pulse-editor", value: 8.6, text: "8.6 s", tone: "strong" },
+        { label: "Galaxy S24 Ultra, RNVT (FFmpeg)", value: 23.2, text: "23.2 s", tone: "muted" },
+        { label: "iPhone 17 Pro Max, pulse-editor", value: 1.6, text: "1.6 s", tone: "strong" },
+        { label: "iPhone 17 Pro Max, RNVT (FFmpeg)", value: 1.2, text: "1.2 s", tone: "muted" },
       ],
     },
   },
@@ -116,7 +120,7 @@ export const workItems: readonly WorkItem[] = [
     href: "/writing/uploads",
     external: false,
     kind: "write-up",
-    desc: "Two proxy bugs held uploads near 0.6 MB/s. I reproduced both in Docker; the fix brought them to 15 to 20 MB/s. Has an interactive figure.",
+    desc: "Two upload bugs behind our proxy: interrupted uploads restarted from zero, and the rest ran near 0.6 MB/s. I reproduced both in Docker, and the maintainers’ fix took uploads to 15 to 20 MB/s.",
     chart: {
       title: "Uploads ran at about 0.6 MB/s before the fix and 15 to 20 MB/s after it.",
       caption: "Upload speed behind the proxy.",
@@ -171,7 +175,7 @@ export const story: readonly StoryEntry[] = [
     when: "2022–2023",
     title: "First two internships, both in Mumbai",
     summary: "Data analysis at upGrad, then full-stack web work at Sparecode Consulting.",
-    detailsLabel: "What I did there",
+    detailsLabel: "What I did at upGrad and Sparecode",
     details: [
       "Data Analyst Intern, upGrad, Oct 2022 to Apr 2023. Combined about 23,000 retail transactions and 5,600 customer profiles into one pandas dataset, and ran statistical tests on 2,100 returns across four sales channels.",
       "Software Engineering Intern (Full-Stack), Sparecode Consulting, Jun to Dec 2023. Cut page load on high-traffic pages from 3.5 s to 1.9 s, and built a Next.js course platform for about 2,000 daily users.",
