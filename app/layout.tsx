@@ -1,143 +1,62 @@
 import type React from "react";
-import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import type { Metadata, Viewport } from "next";
+import { Newsreader } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 import { Analytics } from "@vercel/analytics/next";
+import { site } from "@/lib/site";
 import "./globals.css";
-import { Suspense } from "react";
+
+const serif = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-serif",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://morepriyam.com"),
+  metadataBase: new URL(site.url),
   title: {
-    default:
-      "Priyam More - Software Engineer | React Native, Swift, Kotlin, Node.js",
+    default: "Priyam More, software engineer",
     template: "%s | Priyam More",
   },
-  description:
-    "Software engineer. Led Pulse at Medical Informatics Engineering: a React Native app with native Swift and Kotlin video, on the App Store and Google Play. M.S. Computer Science, Purdue University Fort Wayne.",
-  keywords: [
-    "Priyam More",
-    "Software Engineer",
-    "React Native Developer",
-    "Full-Stack Developer",
-    "TypeScript Developer",
-    "Swift Developer",
-    "iOS Developer",
-    "Node.js",
-    "Fort Wayne Software Engineer",
-    "Purdue Fort Wayne Computer Science",
-    "Pulse App",
-    "Open Source Contributor",
-    "Mobile App Developer",
-    "Web Developer",
-    "morepriyam",
-  ],
-  authors: [{ name: "Priyam More", url: "https://morepriyam.com" }],
-  creator: "Priyam More",
-  publisher: "Priyam More",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://morepriyam.com",
-    siteName: "Priyam More - Portfolio",
-    title: "Priyam More - Software Engineer",
-    description:
-      "Led Pulse at Medical Informatics Engineering: React Native with native Swift and Kotlin video, and self-hosted uploads.",
-    images: [
-      {
-        url: "/software-engineer-headshot.png",
-        width: 300,
-        height: 300,
-        alt: "Priyam More",
-      },
-    ],
+    url: site.url,
+    siteName: site.name,
+    title: "Priyam More, software engineer",
+    description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    site: "@priyamrm",
-    creator: "@priyamrm",
-    title: "Priyam More - Software Engineer",
-    description:
-      "Led Pulse: React Native with native Swift and Kotlin video, and self-hosted uploads.",
-    images: ["/software-engineer-headshot.png"],
-  },
-  verification: {
-    // Add your verification codes when available
-    // google: "your-google-verification-code",
-    // yandex: "your-yandex-verification-code",
-  },
-  alternates: {
-    canonical: "https://morepriyam.com",
+    title: "Priyam More, software engineer",
+    description: site.description,
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Priyam More",
-  url: "https://morepriyam.com",
-  image: "https://morepriyam.com/software-engineer-headshot.png",
-  sameAs: [
-    "https://github.com/morepriyam",
-    "https://www.linkedin.com/in/morepriyam",
-    "https://twitter.com/priyamrm",
-  ],
-  jobTitle: "Software Engineer",
-  worksFor: {
-    "@type": "Organization",
-    name: "Medical Informatics Engineering",
-    url: "https://www.mieweb.com/",
-  },
-  alumniOf: {
-    "@type": "Organization",
-    name: "Purdue University Fort Wayne",
-  },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Fort Wayne",
-    addressRegion: "IN",
-    addressCountry: "US",
-  },
-  email: "priyamrmore@gmail.com",
-  knowsAbout: [
-    "React Native",
-    "TypeScript",
-    "Swift",
-    "Node.js",
-    "Kotlin",
-    "Mobile App Development",
-    "iOS Development",
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfbfa" },
+    { media: "(prefers-color-scheme: dark)", color: "#15171b" },
   ],
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
-      <body
-        className={`font-sans ${GeistSans.variable} ${GeistMono.variable} antialiased`}
-      >
-        <Suspense fallback={null}>{children}</Suspense>
+    <html lang="en" className={serif.variable} suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <a className="skip" href="#main">
+            Skip to content
+          </a>
+          {children}
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>
