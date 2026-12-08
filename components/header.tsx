@@ -75,7 +75,7 @@ export function Header() {
             GitHub
           </a>
           <a
-            href="/Priyam-More-Resume.pdf"
+            href="https://www.linkedin.com/in/morepriyam"
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs sm:text-sm md:text-base text-primary hover:text-primary/80 transition-colors font-medium flex items-center gap-1 sm:gap-1.5"
