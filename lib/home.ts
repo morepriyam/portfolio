@@ -1,6 +1,18 @@
+import type { StaticImageData } from "next/image";
+import ehrDashboard from "@/media/ehr-dashboard.jpg";
+import periskopeChat from "@/media/periskope-chat.jpg";
 import type { BarChart } from "@/lib/charts";
+import { pulseRowFlow, type FlowDiagram } from "@/lib/flow";
 import type { Rich } from "@/lib/rich";
 import { site } from "@/lib/site";
+
+export type WorkShot = { image: StaticImageData; alt: string };
+
+export type WorkVisual =
+  | { kind: "window"; shot: WorkShot; url?: string }
+  | { kind: "flow"; flow: FlowDiagram };
+
+export type WorkLink = { label: string; href: string };
 
 export type WorkItem = {
   when: string;
@@ -9,17 +21,40 @@ export type WorkItem = {
   href: string;
   external: boolean;
   noTranslate?: boolean;
-  kind: "case study" | "write-up" | "repository";
+  kind: "case study" | "write-up" | "repository" | "live demo";
   desc: string;
   chart?: BarChart;
+  visual?: WorkVisual;
+  links?: readonly WorkLink[];
 };
 
-export type HistoryRow = { when: string; what: string; desc?: Rich };
+export type StoryEntry = {
+  when: string;
+  datetime?: string;
+  title: string;
+  summary: Rich;
+  detailsLabel?: string;
+  details?: readonly Rich[];
+  now?: boolean;
+};
 
 export const heroSentence =
-  "I ship mobile apps. At Medical Informatics Engineering I led Pulse to the App Store and Google Play, wrote its video engine, and built the uploads, server and iOS releases behind it.";
+  "I build mobile apps and the servers behind them. At Medical Informatics Engineering I led Pulse, a video app used inside MIE for procedural documentation, to the App Store and Google Play. I wrote its video engine and built its uploads, server and iOS releases.";
 
 export const workItems: readonly WorkItem[] = [
+  {
+    when: "2025 to now",
+    title: "Pulse and PulseVault",
+    href: "/work/pulse",
+    external: false,
+    kind: "case study",
+    desc: "The app I led at MIE, and PulseVault, the self-hosted server behind it.",
+    visual: { kind: "flow", flow: pulseRowFlow },
+    links: [
+      { label: "App Store", href: site.appStore },
+      { label: "Google Play", href: site.googlePlay },
+    ],
+  },
   {
     when: "Oct 2026",
     datetime: "2026-10",
@@ -28,43 +63,20 @@ export const workItems: readonly WorkItem[] = [
     external: false,
     noTranslate: true,
     kind: "case study",
-    desc: "A video engine for React Native in Swift and Kotlin, with no FFmpeg. It replaced Pulse’s old editor and joins 20 clips in under 6 seconds on the phone.",
+    desc: "A video engine for React Native in Swift and Kotlin that replaced Pulse’s FFmpeg editor (RNVT). The chart compares the two in debug builds on both phones.",
     chart: {
       title:
-        "pulse-editor took 8.6 seconds and RNVT took 23.2 seconds to join 20 clips on a Galaxy S24 Ultra, debug build. A release build of pulse-editor takes 5.8 seconds.",
-      caption: "Join 20 clips on a Galaxy S24 Ultra, debug build. A release build takes 5.8 s.",
+        "Joining 20 clips, debug builds. On a Galaxy S24 Ultra pulse-editor took 8.6 seconds and RNVT took 23.2. On an iPhone 17 Pro Max pulse-editor took 1.6 seconds and RNVT took 1.2. It is slower there because it re-encodes the audio to keep joins in sync.",
+      caption:
+        "Join 20 clips, debug builds, slower of two runs, 13 Oct 2026. On the iPhone it is slower, because it re-encodes audio to keep joins in sync. A release build joins the same clips in 5.8 s on the S24.",
       max: 23.2,
       bars: [
-        { label: "pulse-editor", value: 8.6, text: "8.6 s", tone: "strong" },
-        { label: "RNVT (FFmpeg)", value: 23.2, text: "23.2 s", tone: "muted" },
+        { label: "Galaxy S24 Ultra, pulse-editor", value: 8.6, text: "8.6 s", tone: "strong" },
+        { label: "Galaxy S24 Ultra, RNVT (FFmpeg)", value: 23.2, text: "23.2 s", tone: "muted" },
+        { label: "iPhone 17 Pro Max, pulse-editor", value: 1.6, text: "1.6 s", tone: "strong" },
+        { label: "iPhone 17 Pro Max, RNVT (FFmpeg)", value: 1.2, text: "1.2 s", tone: "muted" },
       ],
     },
-  },
-  {
-    when: "Jul 2026",
-    datetime: "2026-07",
-    title: "Why uploads crawled behind our proxy",
-    href: "/writing/uploads",
-    external: false,
-    kind: "write-up",
-    desc: "Two proxy bugs held uploads near 0.6 MB/s. I reproduced both in Docker; the fix brought them to 15 to 20 MB/s. Has an interactive figure.",
-    chart: {
-      title: "Uploads ran at about 0.6 MB/s before the fix and 15 to 20 MB/s after it.",
-      caption: "Upload speed behind the proxy.",
-      max: 20,
-      bars: [
-        { label: "Before the fix", value: 0.6, text: "0.6 MB/s", tone: "muted" },
-        { label: "After the fix", value: 15, upTo: 20, text: "15 to 20 MB/s", tone: "strong" },
-      ],
-    },
-  },
-  {
-    when: "2025–2026",
-    title: "Pulse and PulseVault",
-    href: "/work/pulse",
-    external: false,
-    kind: "case study",
-    desc: "The app I led at MIE, and the self-hosted video server behind it that I designed for my M.S. thesis.",
   },
   {
     when: "Sep 2026",
@@ -74,64 +86,137 @@ export const workItems: readonly WorkItem[] = [
     external: true,
     kind: "repository",
     desc: "Synthetic patient records loaded into SQL Server, modeled as a star schema, checked by a reconciliation script and reported as a 30-day readmission dashboard.",
+    visual: {
+      kind: "window",
+      shot: {
+        image: ehrDashboard,
+        alt: "Metabase dashboard titled Inpatient readmissions: a 17.8% 30-day readmission rate, a monthly rate line chart, a bar chart by organization and a table by month.",
+      },
+    },
+  },
+  {
+    when: "Jul 2026",
+    datetime: "2026-07",
+    title: "Why uploads crawled behind our proxy",
+    href: "/writing/uploads",
+    external: false,
+    kind: "write-up",
+    desc: "Two upload bugs behind our proxy: an interrupted upload restarted from zero, and HTTP/2 uploads crawled near 0.6 MB/s. I reproduced both in Docker, and the maintainers’ fix took uploads to 15 to 20 MB/s.",
+    chart: {
+      title: "Uploads ran at about 0.6 MB/s before the fix and 15 to 20 MB/s after it.",
+      caption: "Upload speed behind the proxy, before and after the maintainers’ fix.",
+      max: 20,
+      bars: [
+        { label: "Before the fix", value: 0.6, text: "0.6 MB/s", tone: "muted" },
+        { label: "After the fix", value: 15, upTo: 20, text: "15 to 20 MB/s", tone: "strong" },
+      ],
+    },
   },
   {
     when: "Mar 2025",
     datetime: "2025-03",
     title: "Periskope Chat",
-    href: "https://github.com/morepriyam/periskope-app",
+    href: "https://periskope.morepriyam.com",
     external: true,
-    kind: "repository",
-    desc: "A hiring challenge: rebuild a chat product from one screenshot. I shipped a real-time chat app with Next.js and Supabase in 72 hours and got the offer.",
+    kind: "live demo",
+    desc: "A hiring challenge: rebuild a chat product from one screenshot. I shipped a real-time chat app with Next.js and Supabase in 72 hours and got the offer. The demo signs you in with one click.",
+    visual: {
+      kind: "window",
+      shot: {
+        image: periskopeChat,
+        alt: "Periskope Chat demo: an inbox of labeled conversations on the left and an open chat on the right, with green sent messages explaining the Supabase stack.",
+      },
+      url: "periskope.morepriyam.com",
+    },
+    links: [{ label: "Source on GitHub", href: "https://github.com/morepriyam/periskope-app" }],
   },
 ];
 
 export const alsoMerged: Rich = [
-  "Also merged elsewhere: an iOS fix for portrait clips that trimmed sideways in ",
-  {
-    text: "react-native-video-trim",
-    href: "https://github.com/maitrungduc1410/react-native-video-trim/pull/134",
-  },
-  ", D-pad support for the virtual gamepad in ",
+  "D-pad support for the virtual gamepad in ",
   { text: "open-ds.ai", href: "https://github.com/horner/open-ds.ai/pull/2" },
-  ", and a reusable iOS release workflow for ",
-  { text: "MIE’s shared actions", href: "https://github.com/mieweb/actions/pull/1" },
-  ".",
+  ", and robot code for ",
+  { text: "FRC team 10411", href: "https://github.com/BioNanomics/wayne-rufus-10411/pull/2" },
+  ", the team I mentor.",
 ];
 
-export const experience: readonly HistoryRow[] = [
+export const story: readonly StoryEntry[] = [
   {
-    when: "May 2025–now",
-    what: "Software Engineering Intern, Medical Informatics Engineering",
-    desc: "Fort Wayne, Indiana. Pulse: the app, its video engine, uploads and releases.",
+    when: "2017–2022",
+    title: "B.E. in electronics and telecommunication, Mumbai",
+    summary: "University of Mumbai, at Pillai College of Engineering.",
+    detailsLabel: "Outside class",
+    details: ["Head of Creatives on the student council. I led a team of 45 for the college fest."],
   },
   {
-    when: "Jun–Dec 2023",
-    what: "Software Engineering Intern (Full-Stack), Sparecode Consulting",
-    desc: "Mumbai. Cut page load on high-traffic pages from 3.5 s to 1.9 s; built a Next.js course platform for about 2,000 daily users.",
+    when: "2022–2023",
+    title: "First two internships, both in Mumbai",
+    summary: "Data analysis at upGrad, then full-stack web work at Sparecode Consulting.",
+    detailsLabel: "What I did at upGrad and Sparecode",
+    details: [
+      "Data Analyst Intern, upGrad, Oct 2022 to Apr 2023. Combined more than 23,000 retail transactions and about 5,600 customer profiles into one pandas dataset, and ran statistical tests on more than 2,100 returns across four sales channels.",
+      "Software Engineering Intern (Full-Stack), Sparecode Consulting, Jun to Dec 2023. Cut page load on high-traffic pages from 3.5 s to 1.9 s, and built a Next.js course platform for about 2,000 daily users.",
+    ],
   },
   {
-    when: "Oct 2022–Apr 2023",
-    what: "Data Analyst Intern, upGrad",
-    desc: "Mumbai. Cleaned and joined retail sales data in pandas and ran statistical tests on returns.",
+    when: "Aug 2024",
+    datetime: "2024-08",
+    title: "Moved to Fort Wayne for an M.S. in computer science",
+    summary: "Purdue University Fort Wayne. I was also vice-president of the Indian Student Association.",
   },
-];
-
-export const education: readonly HistoryRow[] = [
   {
-    when: "2024–2026",
-    what: "M.S. Computer Science, Purdue University Fort Wayne",
-    desc: [
-      "GPA 3.83. Thesis: ",
-      {
-        text: "PulseVault, a blueprint for secure capture and delivery of procedural knowledge",
-        href: site.thesis,
-      },
+    when: "Mar 2025",
+    datetime: "2025-03",
+    title: "Rebuilt a chat product from one screenshot in 72 hours",
+    summary: [
+      "A hiring challenge, and the real-time chat app won the offer. ",
+      { text: "Try the demo", href: "https://periskope.morepriyam.com" },
       ".",
     ],
   },
   {
-    when: "2017–2022",
-    what: "B.E. Electronics and Telecommunication, University of Mumbai",
+    when: "May 2025",
+    datetime: "2025-05",
+    title: "Joined Medical Informatics Engineering",
+    summary:
+      "Software engineering intern on Pulse, an open-source video app.",
+    detailsLabel: "What I built for Pulse",
+    details: [
+      "The segmented recorder, which recovers clips after a phone call or an app exit, and on-device Whisper captions with timing for each word.",
+      "Resumable TUS uploads to self-hosted servers that survive signal drops and app restarts.",
+      [
+        "iOS signing, builds and TestFlight uploads in GitHub Actions, then a ",
+        { text: "reusable workflow", href: "https://github.com/mieweb/actions/pull/1" },
+        " in MIE’s shared actions repo.",
+      ],
+    ],
+  },
+  {
+    when: "May 2026",
+    datetime: "2026-05",
+    title: "Graduated with a published thesis",
+    summary: [
+      "GPA 3.83. The thesis is the design of ",
+      { text: "PulseVault", href: site.thesis },
+      ", the self-hosted server Pulse uploads to.",
+    ],
+  },
+  {
+    when: "Oct 2026",
+    datetime: "2026-10",
+    title: "Replaced Pulse’s video editor with my own engine",
+    summary: [
+      "pulse-editor, my video engine in Swift and Kotlin, took the place of the FFmpeg editor. ",
+      { text: "Read the case study", href: "/work/pulse-editor" },
+      ".",
+    ],
+  },
+  {
+    when: "Now",
+    datetime: "2026-12",
+    title: "Looking for a full-time software engineering role",
+    summary:
+      "426 merged pull requests across MIE’s repositories so far. I’m studying for the AWS Solutions Architect certification.",
+    now: true,
   },
 ];

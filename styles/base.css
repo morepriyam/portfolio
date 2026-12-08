@@ -5,6 +5,7 @@
 }
 
 html {
+  scroll-padding-top: calc(var(--space-3) + 64px + var(--space-4));
   color-scheme: light;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
@@ -40,7 +41,6 @@ h3 {
   text-wrap: balance;
   overflow-wrap: break-word;
   min-width: 0;
-  scroll-margin-top: var(--space-6);
 }
 
 h2 {
@@ -136,7 +136,7 @@ pre {
   position: absolute;
   inset-block-start: var(--space-2);
   inset-inline-start: var(--space-2);
-  z-index: 10;
+  z-index: 20;
   display: inline-flex;
   align-items: center;
   min-block-size: var(--target-min);

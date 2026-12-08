@@ -3,7 +3,9 @@ import { ExtLink } from "@/components/chrome/ext-link";
 import { Footer } from "@/components/chrome/footer";
 import { Masthead } from "@/components/chrome/masthead";
 import { Figure } from "@/components/figures/figure";
+import { Flow } from "@/components/figures/flow";
 import { FlowWindow } from "@/components/figures/flow-window";
+import { uploadsFlow } from "@/lib/flow";
 
 export const metadata: Metadata = {
   title: "Why uploads crawled behind our proxy",
@@ -42,6 +44,8 @@ export default function Uploads() {
           that loses signal, a crawl turns into a failure. When an upload drops, the TUS client asks
           the server how many bytes arrived and continues from there. Ours kept answering zero.
         </p>
+
+        <Flow {...uploadsFlow} />
 
         <h2>A probe that answers one question</h2>
         <p>
@@ -135,7 +139,7 @@ http3_stream_buffer_size 4m;`}</code>
           caption={
             <>
               Bytes the server kept after a 100 MB <code>PATCH</code> was killed 5 seconds in, at a
-              5 MB/s cap. About 26.2 MB is the most that could have arrived. From{" "}
+              5 MB/s cap. About 26.2 MB is what 5 seconds at the cap allows. From{" "}
               <ExtLink href={ISSUE}>#395</ExtLink>.
             </>
           }

@@ -23,8 +23,12 @@ export function Hero() {
 export function Today() {
   return (
     <p className="today">
-      <strong>Today, December 2026:</strong> looking for a full-time software engineering role in
-      the US, open to relocating.
+      <span className="today-dot" aria-hidden="true" />
+      <span>
+        <strong>Open to work.</strong> Full-time software engineering roles in the US, open to
+        relocating. I’m on F-1 OPT, eligible for the 24-month STEM extension with an E-Verify
+        employer, and will need H-1B sponsorship later.
+      </span>
     </p>
   );
 }

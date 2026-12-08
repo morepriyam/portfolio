@@ -3,7 +3,9 @@
   padding: 0;
   list-style: none;
   border-radius: var(--radius-panel);
-  background: var(--color-well);
+  border: 1px solid var(--surface-edge);
+  background: var(--color-surface);
+  box-shadow: var(--surface-shadow);
   overflow: clip;
 }
 
@@ -45,11 +47,109 @@
 
 .work-row .kind {
   grid-column: 2;
+  justify-self: end;
+  align-self: start;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-hairline);
+  border-radius: 999px;
+  font-size: var(--text-caption);
+  line-height: 1.6;
+  font-weight: 600;
 }
 
 .work-main,
-.work-row .minibars {
+.work-row .minibars,
+.work-visual {
   grid-column: 1 / -1;
+}
+
+.work-visual {
+  margin-block-start: var(--space-4);
+}
+
+.work-row .minibars {
+  max-inline-size: 36rem;
+}
+
+.work-window {
+  max-inline-size: 480px;
+  border-radius: var(--radius-frame);
+  overflow: clip;
+  background: var(--color-canvas);
+  box-shadow: 0 0 0 1px var(--color-hairline);
+}
+
+.work-window img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.window-bar {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-block-end: 1px solid var(--color-hairline);
+  background: var(--color-well);
+}
+
+.window-dots {
+  inline-size: 34px;
+  block-size: 8px;
+  background:
+    radial-gradient(circle 4px at 4px 50%, var(--color-bar-muted) 98%, transparent) 0 0 / 13px 8px
+    repeat-x;
+  opacity: 0.6;
+}
+
+.window-url {
+  justify-self: center;
+  max-inline-size: 100%;
+  padding: 1px var(--space-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-size: var(--text-caption);
+  line-height: var(--lh-caption);
+  color: var(--color-ink-2);
+}
+
+.work-flow .pipeline-figure {
+  margin: 0;
+}
+
+.work-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-callout);
+  line-height: var(--lh-callout);
+}
+
+.work-sublink {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-hairline);
+  text-underline-offset: 3px;
+}
+
+.work-sublink:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .work-row .what {
@@ -95,49 +195,18 @@
 }
 
 .work-row:active {
-  background: var(--color-press);
-}
-
-.plain-rows {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.plain-rows > li {
-  padding-block: var(--space-4);
-  border-block-start: 1px solid var(--color-hairline);
-}
-
-.plain-rows > li:first-child {
-  padding-block-start: 0;
-  border-block-start: 0;
-}
-
-.plain-rows .when {
-  font-size: var(--text-callout);
-  line-height: var(--lh-callout);
-  color: var(--color-ink-2);
-  font-variant-numeric: tabular-nums;
-}
-
-.plain-rows .what {
-  margin-block-start: var(--space-1);
-}
-
-.plain-rows .desc {
-  margin-block-start: var(--space-1);
-  font-size: var(--text-callout);
-  line-height: var(--lh-callout);
-  color: var(--color-ink-2);
+  background: var(--glass-press);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .work-row:hover {
-    background: var(--color-press);
+    background: var(--glass-press);
   }
   .work-row:hover .row-link {
     text-decoration-color: var(--color-ink-2);
+  }
+  .work-sublink:hover {
+    text-decoration-color: var(--color-ink);
   }
 }
 
@@ -165,7 +234,8 @@
   .work-row .kind {
     grid-column: 1;
     grid-row: 2;
-    align-self: start;
+    justify-self: start;
+    margin-block-start: var(--space-2);
   }
 
   .work-main {
@@ -177,14 +247,21 @@
     margin-block-start: 0;
   }
 
-  .work-row .minibars {
+  .work-row .minibars,
+  .work-visual {
     grid-column: 3;
     grid-row: 1 / span 2;
     align-self: center;
     margin: 0;
   }
 
-  .work-row:not([data-chart]) .work-main {
+  .work-row:not([data-aside="side"]) .work-main {
     grid-column: 2 / 4;
+  }
+
+  .work-row[data-aside="wide"] .work-visual {
+    grid-column: 2 / 4;
+    grid-row: 3;
+    margin-block-start: var(--space-5);
   }
 }

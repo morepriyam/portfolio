@@ -13,6 +13,7 @@ import "@/styles/stage.css";
 import "@/styles/lists.css";
 import "@/styles/article.css";
 import "@/styles/figures.css";
+import "@/styles/glass.css";
 
 const sans = Golos_Text({ subsets: ["latin"], variable: "--font-golos", display: "swap" });
 

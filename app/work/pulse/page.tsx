@@ -3,8 +3,10 @@ import Link from "next/link";
 import { ExtLink } from "@/components/chrome/ext-link";
 import { Footer } from "@/components/chrome/footer";
 import { Masthead } from "@/components/chrome/masthead";
+import { Flow } from "@/components/figures/flow";
 import { InfoList } from "@/components/figures/info-list";
 import { Stage } from "@/components/stage/stage";
+import { pulseFlow, pulseVaultFlow } from "@/lib/flow";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -44,8 +46,8 @@ export default function Pulse() {
           label="Figure 1."
           caption={
             <>
-              The captions editor, the recorder and the drafts list, from my screenshots for the
-              app’s website. The demo footage is <cite>Big Buck Bunny</cite> (Blender Foundation, CC
+              The captions editor, the recorder and the drafts list, in my own screenshots. The
+              demo footage is <cite>Big Buck Bunny</cite> (Blender Foundation, CC
               BY 3.0).
             </>
           }
@@ -56,7 +58,8 @@ export default function Pulse() {
           The first version ran on Meteor and Cordova. I moved it to React Native and Expo, and then
           built these parts of it:
         </p>
-        <ul className="grouped">
+        <Flow {...pulseFlow} />
+        <ul className="grouped" role="list">
           <li className="row">
             <strong className="row-title">The recorder.</strong> A gesture-driven recorder that
             builds one video from many short clips, using VisionCamera and Reanimated. It recovers
@@ -64,8 +67,8 @@ export default function Pulse() {
           </li>
           <li className="row">
             <strong className="row-title">Captions on the phone.</strong> Whisper models run on the
-            device’s GPU through whisper.rn, with timing for each word, so speech never leaves the
-            phone.
+            device’s GPU through whisper.rn, with timing for each word, so captions need no cloud
+            service.
           </li>
           <li className="row">
             <strong className="row-title">The video engine.</strong>{" "}
@@ -79,8 +82,12 @@ export default function Pulse() {
             proxy, <Link href="/writing/uploads">I found out why</Link>.
           </li>
           <li className="row">
-            <strong className="row-title">Releases.</strong> GitHub Actions sign the iOS build, run
-            EAS and ship to TestFlight. I turned that into a{" "}
+            <strong className="row-title">Drafts offline.</strong> Drafts live in an offline-first
+            SQLite library with Drizzle, so nothing is lost without signal.
+          </li>
+          <li className="row">
+            <strong className="row-title">Releases.</strong> I set up GitHub Actions to sign the iOS
+            build, run EAS and ship to TestFlight. I turned that into a{" "}
             <ExtLink href={ACTIONS}>reusable workflow for MIE’s shared actions</ExtLink>.
           </li>
         </ul>
@@ -96,14 +103,16 @@ export default function Pulse() {
           PulseVault keeps an organization’s procedure videos on servers it runs itself. I was its
           sole architect, and it is the subject of my thesis, a design-science study.
         </p>
-        <ul className="grouped">
+        <Flow {...pulseVaultFlow} />
+        <ul className="grouped" role="list">
           <li className="row">
             Resumable ingest over tus.io, HLS streaming, and access through OAuth tokens.
           </li>
-          <li className="row">A zero-trust gateway over PostgreSQL, with a HIPAA-aligned design.</li>
           <li className="row">
-            A Next.js console with Better Auth, API keys and rate limiting, and an offline-first
-            draft library in SQLite with Drizzle.
+            In the thesis design, a zero-trust gateway over PostgreSQL, aligned with HIPAA.
+          </li>
+          <li className="row">
+            A Next.js console with Better Auth, API keys and rate limiting.
           </li>
           <li className="row">Deployed with Docker on Proxmox, behind NGINX.</li>
         </ul>
