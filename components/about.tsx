@@ -24,7 +24,7 @@ export function About() {
 
           <div className="flex-1 order-2 md:order-1">
             <h2 className="font-serif text-xl md:text-2xl italic text-muted-foreground mb-8">
-              Software Engineer / Mobile and Backend
+              Software Engineer
             </h2>
 
             <div className="prose prose-lg max-w-none">
