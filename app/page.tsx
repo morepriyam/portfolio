@@ -26,12 +26,18 @@ const jsonLd = {
 };
 
 const short = (
-  <p>
-    I build software from the phone down to the server. At Medical Informatics Engineering (MIE), a
-    health IT company in Fort Wayne, Indiana, I led Pulse from concept to the App Store and Google
-    Play and wrote its video engine in Swift and Kotlin. The server it uploads to became my M.S.
-    thesis at Purdue Fort Wayne.
-  </p>
+  <>
+    <p>
+      I&rsquo;m a software engineer, and lately I&rsquo;ve been shipping mobile apps. At Medical
+      Informatics Engineering (MIE) in Fort Wayne, Indiana, I led Pulse from the first build to the
+      App Store and Google Play, and I wrote its video engine myself, in Swift and Kotlin.
+    </p>
+    <p>
+      I care about how an app feels in the hand, but I spend just as much time on what&rsquo;s behind
+      it: backend services, CI pipelines and the servers they run on. Right now I&rsquo;m studying for
+      the AWS Solutions Architect certification.
+    </p>
+  </>
 );
 
 const long = (
@@ -39,14 +45,14 @@ const long = (
     {short}
     <p>
       Pulse is an open-source app for recording short videos, used inside MIE for procedural
-      documentation. Besides the video engine, I built its recorder, on-device captions, resumable
-      uploads and iOS release workflow. When uploads crawled behind our proxy, I reproduced the cause
-      in Docker and wrote it up, and the maintainers shipped the fix from that reproduction.
+      documentation. Besides the engine, I built its recorder, on-device captions and resumable
+      uploads, and I automated its iOS releases with GitHub Actions. When uploads crawled behind our
+      proxy, I reproduced the cause in Docker, and the maintainers shipped the fix from that
+      reproduction. The server Pulse uploads to became my M.S. thesis at Purdue Fort Wayne.
     </p>
     <p>
-      Before MIE I was a full-stack intern at Sparecode Consulting and a data analyst intern at
-      upGrad, both in Mumbai. I&rsquo;m a computer science mentor for FRC robotics team 10411. Beyond
-      apps, I like infrastructure, DevOps and security work.
+      Before MIE, I was a full-stack intern at Sparecode Consulting and a data analyst intern at
+      upGrad, both in Mumbai. I&rsquo;m also a computer science mentor for FRC robotics team 10411.
     </p>
   </>
 );
