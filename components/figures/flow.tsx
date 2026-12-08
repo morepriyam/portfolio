@@ -4,7 +4,7 @@ export function Flow({ caption, steps }: FlowDiagram) {
   const compact = steps.every((step) => !step.note);
   return (
     <figure className="pipeline-figure">
-      <ol className={compact ? "pipeline pipeline-compact" : "pipeline"}>
+      <ol className={compact ? "pipeline pipeline-compact" : "pipeline"} role="list">
         {steps.map((step) => (
           <li key={step.label} className="pipeline-step" data-accent={step.accent ? "" : undefined}>
             <span className="pipeline-label">{step.label}</span>

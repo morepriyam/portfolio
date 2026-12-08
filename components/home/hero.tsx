@@ -26,7 +26,8 @@ export function Today() {
       <span className="today-dot" aria-hidden="true" />
       <span>
         <strong>Open to work.</strong> Full-time software engineering roles in the US, open to
-        relocating. I’m on F-1 OPT and will need H-1B sponsorship later.
+        relocating. I’m on F-1 OPT, eligible for the 24-month STEM extension with an E-Verify
+        employer, and will need H-1B sponsorship later.
       </span>
     </p>
   );

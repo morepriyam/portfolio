@@ -9,20 +9,12 @@
   z-index: 10;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0 var(--space-4);
   min-block-size: 56px;
 }
 
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: var(--target-min);
-  font-size: var(--text-body);
-  line-height: var(--lh-label);
-  font-weight: 600;
-  text-decoration: none;
+.nav .wordmark {
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .nav {
@@ -48,23 +40,22 @@
     text-decoration-color: var(--color-ink-2);
     text-decoration-thickness: 1px;
   }
-  .wordmark:hover {
-    text-decoration-line: underline;
-  }
 }
 
-@media (max-width: 359px) {
-  .masthead-article {
-    padding-block-end: var(--space-2);
+@media (max-width: 479px) {
+  .nav a {
+    padding-inline: var(--space-2);
   }
-  .masthead-article .nav {
-    flex-basis: 100%;
-    margin-inline: calc(-1 * var(--space-3)) 0;
+  .nav {
+    padding-inline: var(--space-2);
+  }
+  .masthead-article .nav-story {
+    display: none;
   }
 }
 
 .home {
-  padding-block-start: var(--space-3);
+  padding-block-start: var(--space-6);
 }
 
 .hero-row {
@@ -113,7 +104,7 @@
   margin-block-start: var(--space-5);
   max-inline-size: var(--measure-lead);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid rgb(247 198 0 / 0.45);
+  border: 1px solid color-mix(in srgb, var(--color-trim-ink) 40%, transparent);
   border-radius: var(--radius-control);
   background: var(--color-trim-wash);
   font-size: var(--text-callout);
@@ -178,6 +169,7 @@
 }
 
 .story {
+  max-inline-size: var(--wide);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -203,7 +195,16 @@
   border: 0;
   border-radius: var(--radius-card);
   background: var(--color-trim-wash);
-  box-shadow: inset 3px 0 0 var(--color-trim-ink);
+}
+
+.story-step[data-now]::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--space-5);
+  inset-inline-start: 0;
+  inline-size: 3px;
+  border-radius: 0 2px 2px 0;
+  background: var(--color-trim-ink);
 }
 
 .story-when {
@@ -379,6 +380,12 @@
 
   .today {
     margin-block-start: var(--space-4);
+    max-inline-size: none;
+  }
+
+  .hero-row > .stage-figure,
+  .work-window {
+    max-inline-size: none;
   }
 
   .story-step[data-now] {

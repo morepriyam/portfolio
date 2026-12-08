@@ -59,7 +59,7 @@ export default function Pulse() {
           built these parts of it:
         </p>
         <Flow {...pulseFlow} />
-        <ul className="grouped">
+        <ul className="grouped" role="list">
           <li className="row">
             <strong className="row-title">The recorder.</strong> A gesture-driven recorder that
             builds one video from many short clips, using VisionCamera and Reanimated. It recovers
@@ -82,8 +82,12 @@ export default function Pulse() {
             proxy, <Link href="/writing/uploads">I found out why</Link>.
           </li>
           <li className="row">
-            <strong className="row-title">Releases.</strong> GitHub Actions sign the iOS build, run
-            EAS and ship to TestFlight. I turned that into a{" "}
+            <strong className="row-title">Drafts offline.</strong> Drafts live in an offline-first
+            SQLite library with Drizzle, so nothing is lost without signal.
+          </li>
+          <li className="row">
+            <strong className="row-title">Releases.</strong> I set up GitHub Actions to sign the iOS
+            build, run EAS and ship to TestFlight. I turned that into a{" "}
             <ExtLink href={ACTIONS}>reusable workflow for MIE’s shared actions</ExtLink>.
           </li>
         </ul>
@@ -100,14 +104,15 @@ export default function Pulse() {
           sole architect, and it is the subject of my thesis, a design-science study.
         </p>
         <Flow {...pulseVaultFlow} />
-        <ul className="grouped">
+        <ul className="grouped" role="list">
           <li className="row">
             Resumable ingest over tus.io, HLS streaming, and access through OAuth tokens.
           </li>
-          <li className="row">A zero-trust gateway over PostgreSQL, with a HIPAA-aligned design.</li>
           <li className="row">
-            A Next.js console with Better Auth, API keys and rate limiting, and an offline-first
-            draft library in SQLite with Drizzle.
+            In the thesis design, a zero-trust gateway over PostgreSQL, aligned with HIPAA.
+          </li>
+          <li className="row">
+            A Next.js console with Better Auth, API keys and rate limiting.
           </li>
           <li className="row">Deployed with Docker on Proxmox, behind NGINX.</li>
         </ul>

@@ -12,7 +12,7 @@ const compat = new FlatCompat({
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
-    files: ["components/**/*.tsx"],
+    files: ["components/**/*.tsx", "app/readme/**/*.tsx", "app/*-image.tsx"],
     rules: { "@next/next/no-img-element": "off" },
   },
   {

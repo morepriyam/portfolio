@@ -3,7 +3,9 @@
   padding: 0;
   list-style: none;
   border-radius: var(--radius-panel);
-  background: var(--color-well);
+  border: 1px solid var(--surface-edge);
+  background: var(--color-surface);
+  box-shadow: var(--surface-shadow);
   overflow: clip;
 }
 
@@ -63,6 +65,10 @@
 
 .work-visual {
   margin-block-start: var(--space-4);
+}
+
+.work-row .minibars {
+  max-inline-size: 36rem;
 }
 
 .work-window {
@@ -130,8 +136,9 @@
 .work-sublink {
   position: relative;
   z-index: 2;
-  display: inline-block;
-  padding-block: var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--target-min);
   font-weight: 600;
   color: var(--color-ink);
   text-decoration-line: underline;

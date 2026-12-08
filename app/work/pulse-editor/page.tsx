@@ -28,8 +28,8 @@ export default function PulseEditor() {
           <h1 translate="no">pulse-editor</h1>
           <p className="meta">2026. Swift, Kotlin and TypeScript. MIT license.</p>
           <p className="lede">
-            A video engine for React Native and Expo, written in Swift on iOS and Kotlin on Android,
-            with no FFmpeg. It trims, joins, crops, rotates and changes speed, and previews a draft
+            I built pulse-editor, a video engine for React Native and Expo, written in Swift on iOS
+            and Kotlin on Android, with no FFmpeg. It trims, joins, crops, rotates and changes speed, and previews a draft
             as it will export. In October 2026 it replaced the FFmpeg-based editor in Pulse (
             <ExtLink href={PR240}>pulse #240</ExtLink>).
           </p>
@@ -92,8 +92,8 @@ export default function PulseEditor() {
         </Figure>
 
         <p>
-          On Android the gap is large. On the iPhone it goes the other way for joins, and that was a
-          choice.
+          On Android the gap is large. On the iPhone pulse-editor is mostly slower, and for joins that
+          was a choice.
         </p>
 
         <Figure
@@ -101,8 +101,10 @@ export default function PulseEditor() {
           wide
           caption={
             <>
-              The same drafts on an iPhone 17 Pro Max, the same day. pulse-editor joins are 1.3 to 1.9
-              times slower, because it re-encodes the audio of multi-clip joins to keep them in sync.
+              The same drafts on an iPhone 17 Pro Max, debug build, 13 October 2026. pulse-editor was
+              slower on 5 of 6 drafts. Its joins took 1.3 to 1.9 times as long as RNVT’s, because it
+              re-encodes the audio of multi-clip joins to keep them in sync. It was faster only on the
+              12 awkward imports.
             </>
           }
         >
@@ -112,7 +114,7 @@ export default function PulseEditor() {
         <h2>Sync over speed</h2>
         <p>
           Copying the audio of each clip is fast, but each copy carries a little encoder padding. In
-          browsers, which decode with FFmpeg, that drifted about 10 ms per clip. On iOS pulse-editor
+          Chrome and Firefox, which decode with FFmpeg, that drifted about 10 ms per clip. On iOS pulse-editor
           now re-encodes the audio of joined clips, so joins play in sync in browsers and on Apple
           devices alike. On the 4-clip sync test,{" "}
           <strong>
@@ -147,7 +149,9 @@ export default function PulseEditor() {
           </table>
         </div>
         <p className="table-note">
-          Worst audio offset over every flash and click. Under 33 ms, one frame, counts as in sync.
+          Worst audio offset over every flash and click, iPhone debug build, 13 October 2026. One frame
+          is 33 ms. RNVT’s offset grows about 10 ms with each clip joined, so a 4-clip join is already
+          near a full frame.
         </p>
 
         <h2>Bugs the phones found</h2>

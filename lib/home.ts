@@ -43,12 +43,12 @@ export const heroSentence =
 
 export const workItems: readonly WorkItem[] = [
   {
-    when: "2025–2026",
+    when: "2025 to now",
     title: "Pulse and PulseVault",
     href: "/work/pulse",
     external: false,
     kind: "case study",
-    desc: "The app I led at MIE, and the self-hosted video server behind it that I designed for my M.S. thesis.",
+    desc: "The app I led at MIE, and PulseVault, the self-hosted server behind it.",
     visual: { kind: "flow", flow: pulseRowFlow },
     links: [
       { label: "App Store", href: site.appStore },
@@ -63,12 +63,12 @@ export const workItems: readonly WorkItem[] = [
     external: false,
     noTranslate: true,
     kind: "case study",
-    desc: "A video engine for React Native in Swift and Kotlin that replaced Pulse’s FFmpeg editor. A release build joins 20 clips in 5.8 seconds on a Galaxy S24 Ultra. The chart shows debug builds on both phones.",
+    desc: "A video engine for React Native in Swift and Kotlin that replaced Pulse’s FFmpeg editor (RNVT). The chart compares the two in debug builds on both phones.",
     chart: {
       title:
-        "Joining 20 clips, debug builds. On a Galaxy S24 Ultra pulse-editor took 8.6 seconds and RNVT took 23.2. On an iPhone 17 Pro Max pulse-editor took 1.6 seconds and RNVT took 1.2, because pulse-editor re-encodes the audio to keep joins in sync.",
+        "Joining 20 clips, debug builds. On a Galaxy S24 Ultra pulse-editor took 8.6 seconds and RNVT took 23.2. On an iPhone 17 Pro Max pulse-editor took 1.6 seconds and RNVT took 1.2. It is slower there because it re-encodes the audio to keep joins in sync.",
       caption:
-        "Join 20 clips, debug builds, slower of two runs, 13 Oct 2026. On the iPhone it is slower, because it re-encodes audio to keep joins in sync.",
+        "Join 20 clips, debug builds, slower of two runs, 13 Oct 2026. On the iPhone it is slower, because it re-encodes audio to keep joins in sync. A release build joins the same clips in 5.8 s on the S24.",
       max: 23.2,
       bars: [
         { label: "Galaxy S24 Ultra, pulse-editor", value: 8.6, text: "8.6 s", tone: "strong" },
@@ -101,7 +101,7 @@ export const workItems: readonly WorkItem[] = [
     href: "/writing/uploads",
     external: false,
     kind: "write-up",
-    desc: "Two upload bugs behind our proxy: interrupted uploads restarted from zero, and the rest ran near 0.6 MB/s. I reproduced both in Docker, and the maintainers’ fix took uploads to 15 to 20 MB/s.",
+    desc: "Two upload bugs behind our proxy: an interrupted upload restarted from zero, and HTTP/2 uploads crawled near 0.6 MB/s. I reproduced both in Docker, and the maintainers’ fix took uploads to 15 to 20 MB/s.",
     chart: {
       title: "Uploads ran at about 0.6 MB/s before the fix and 15 to 20 MB/s after it.",
       caption: "Upload speed behind the proxy, before and after the maintainers’ fix.",
@@ -154,7 +154,7 @@ export const story: readonly StoryEntry[] = [
     summary: "Data analysis at upGrad, then full-stack web work at Sparecode Consulting.",
     detailsLabel: "What I did at upGrad and Sparecode",
     details: [
-      "Data Analyst Intern, upGrad, Oct 2022 to Apr 2023. Combined about 23,000 retail transactions and 5,600 customer profiles into one pandas dataset, and ran statistical tests on 2,100 returns across four sales channels.",
+      "Data Analyst Intern, upGrad, Oct 2022 to Apr 2023. Combined more than 23,000 retail transactions and about 5,600 customer profiles into one pandas dataset, and ran statistical tests on more than 2,100 returns across four sales channels.",
       "Software Engineering Intern (Full-Stack), Sparecode Consulting, Jun to Dec 2023. Cut page load on high-traffic pages from 3.5 s to 1.9 s, and built a Next.js course platform for about 2,000 daily users.",
     ],
   },
@@ -169,7 +169,7 @@ export const story: readonly StoryEntry[] = [
     datetime: "2025-03",
     title: "Rebuilt a chat product from one screenshot in 72 hours",
     summary: [
-      "A hiring challenge. I shipped a real-time chat app with Next.js and Supabase, and it won the offer. ",
+      "A hiring challenge, and the real-time chat app won the offer. ",
       { text: "Try the demo", href: "https://periskope.morepriyam.com" },
       ".",
     ],
@@ -179,7 +179,7 @@ export const story: readonly StoryEntry[] = [
     datetime: "2025-05",
     title: "Joined Medical Informatics Engineering",
     summary:
-      "Software engineering intern. I led Pulse, an open-source video app, from concept to the App Store and Google Play.",
+      "Software engineering intern on Pulse, an open-source video app.",
     detailsLabel: "What I built for Pulse",
     details: [
       "The segmented recorder, which recovers clips after a phone call or an app exit, and on-device Whisper captions with timing for each word.",
@@ -216,7 +216,7 @@ export const story: readonly StoryEntry[] = [
     datetime: "2026-12",
     title: "Looking for a full-time software engineering role",
     summary:
-      "426 merged pull requests across MIE’s repositories so far. I mentor FRC robotics team 10411 and I’m studying for the AWS Solutions Architect certification. Open to relocating anywhere in the US.",
+      "426 merged pull requests across MIE’s repositories so far. I’m studying for the AWS Solutions Architect certification.",
     now: true,
   },
 ];

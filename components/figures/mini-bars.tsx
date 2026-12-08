@@ -7,7 +7,6 @@ function percent(value: number, max: number) {
 export function MiniBars({ title, caption, max, bars }: BarChart) {
   return (
     <figure className="minibars" aria-label={title}>
-      <figcaption>{caption}</figcaption>
       {bars.map((bar) => (
         <div className="minibar" key={bar.label}>
           <span className="minibar-label">{bar.label}</span>
@@ -19,13 +18,14 @@ export function MiniBars({ title, caption, max, bars }: BarChart) {
                 width={percent(bar.upTo - bar.value, max)}
                 height="10"
                 rx="5"
-                fillOpacity="0.45"
+                fillOpacity="0.55"
               />
             ) : null}
           </svg>
           <span className="minibar-value">{bar.text}</span>
         </div>
       ))}
+      <figcaption>{caption}</figcaption>
     </figure>
   );
 }

@@ -39,8 +39,9 @@
 }
 
 .minibars figcaption {
+  max-inline-size: var(--measure);
   font-size: var(--text-caption);
-  line-height: var(--lh-caption);
+  line-height: var(--lh-callout);
   color: var(--color-ink-2);
 }
 
@@ -242,7 +243,7 @@
 }
 
 .lane-line {
-  stroke: var(--color-hairline);
+  stroke: var(--color-bar-muted);
 }
 
 .lane-data {
@@ -269,6 +270,7 @@
 
 .second-ground {
   fill: var(--color-canvas);
+  stroke: var(--color-bar-muted);
 }
 
 .second-send {
@@ -419,7 +421,7 @@
   display: grid;
   row-gap: var(--space-1);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-hairline);
+  border: 1px solid var(--color-bar-muted);
   border-radius: var(--radius-control);
   background: var(--color-surface);
 }
@@ -501,10 +503,20 @@
 }
 
 @media (forced-colors: active) {
+  @container pipeline (min-width: 560px) {
+    .pipeline-step + .pipeline-step::after {
+      border-block-start-color: transparent;
+      border-inline-start-color: CanvasText;
+    }
+  }
+}
+
+@media (forced-colors: active) {
   .pipeline-step + .pipeline-step::before {
     background: CanvasText;
   }
   .pipeline-step + .pipeline-step::after {
-    display: none;
+    forced-color-adjust: none;
+    border-block-start-color: CanvasText;
   }
 }

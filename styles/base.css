@@ -136,7 +136,7 @@ pre {
   position: absolute;
   inset-block-start: var(--space-2);
   inset-inline-start: var(--space-2);
-  z-index: 10;
+  z-index: 20;
   display: inline-flex;
   align-items: center;
   min-block-size: var(--target-min);

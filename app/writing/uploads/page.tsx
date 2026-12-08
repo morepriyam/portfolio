@@ -139,7 +139,7 @@ http3_stream_buffer_size 4m;`}</code>
           caption={
             <>
               Bytes the server kept after a 100 MB <code>PATCH</code> was killed 5 seconds in, at a
-              5 MB/s cap. About 26.2 MB is the most that could have arrived. From{" "}
+              5 MB/s cap. About 26.2 MB is what 5 seconds at the cap allows. From{" "}
               <ExtLink href={ISSUE}>#395</ExtLink>.
             </>
           }

@@ -18,7 +18,7 @@ export function Bench({ rows, a, b, device }: BenchProps) {
         <span className="swatch tone-strong">{a}</span>
         <span className="swatch tone-muted">{b}</span>
       </p>
-      <ul className="bench-rows">
+      <ul className="bench-rows" role="list">
         {rows.map((row) => {
           const max = Math.max(row.a, row.b);
           return (

@@ -67,7 +67,7 @@ body::before {
   inset-block: 5px;
   inset-inline: 0;
   z-index: -1;
-  border: 1px solid var(--color-hairline);
+  border: 1px solid var(--color-bar-muted);
   border-radius: 999px;
   background: var(--color-surface);
 }

@@ -22,18 +22,18 @@ export function Principles() {
           <p className="principle-text">
             People record on phones with weak signal and get interrupted by calls. Pulse uploads over
             TUS and resume after signal drops and app restarts, and{" "}
-            <Link href="/work/pulse">the recorder recovers from calls and app exits</Link>.
+            <Link href="/work/pulse">the recorder keeps its clips</Link>.
           </p>
         </li>
         <li className="principle-item">
           <h3 className="principle">Measure, then put the work in the right layer.</h3>
           <p className="principle-text">
-            I benchmarked joins on two phones before choosing where the work should live:{" "}
+            Before{" "}
             <Link href="/work/pulse-editor" translate="no">
               pulse-editor
             </Link>
-            , a video engine in Swift and Kotlin that replaced the app’s FFmpeg editor. Both phones’
-            results are on its page, including where it is slower.
+            replaced the app’s FFmpeg editor, I benchmarked both on two phones and checked every
+            output for lip sync. The results are on its page, including where it is slower.
           </p>
         </li>
         <li className="principle-item">
@@ -50,8 +50,8 @@ export function Principles() {
           <h3 className="principle">Keep video on servers you control.</h3>
           <p className="principle-text">
             <ExtLink href={site.thesis}>PulseVault</ExtLink> keeps video on servers the organization
-            controls. Phones pair by QR code and keep their upload token in the keychain, and a
-            zero-trust gateway sits in front of the database.
+            controls. In the thesis design, phones pair by QR code and keep their upload token in the
+            keychain, and a zero-trust gateway guards PostgreSQL.
           </p>
         </li>
         <li className="principle-item">

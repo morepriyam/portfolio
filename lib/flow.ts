@@ -16,7 +16,7 @@ export const pulseVaultFlow: FlowDiagram = {
   caption: "PulseVault, the design in my thesis. Video never leaves servers the organization controls.",
   steps: [
     { label: "Phone", note: "Paired by QR code, with its access token in the keychain" },
-    { label: "nginx edge", note: "The one door in from the internet" },
+    { label: "nginx edge", note: "Reverse proxy in front of the server" },
     { label: "PulseVault", note: "Fastify server that takes resumable uploads" },
     { label: "Storage", note: "On the organization’s servers. A zero-trust gateway guards PostgreSQL", accent: true },
   ],
@@ -34,11 +34,11 @@ export const ehrFlow: FlowDiagram = {
 };
 
 export const pulseRowFlow: FlowDiagram = {
-  caption: "Where a Pulse video goes. I designed PulseVault for my thesis.",
+  caption: "Where a Pulse video goes.",
   steps: [
-    { label: "Pulse app", note: "Records and captions on the phone" },
-    { label: "nginx edge", note: "TUS uploads that resume" },
-    { label: "PulseVault", note: "My thesis design", accent: true },
+    { label: "Pulse app", note: "Records, captions and uploads over TUS" },
+    { label: "nginx edge", note: "Proxy in front of the server" },
+    { label: "PulseVault", note: "Takes uploads that resume. My thesis design", accent: true },
     { label: "Viewers", note: "HLS streams, OAuth tokens" },
   ],
 };

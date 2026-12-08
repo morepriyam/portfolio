@@ -169,3 +169,7 @@ thead th.r {
     font-size: var(--text-caption);
   }
 }
+
+.table-wrap th.r {
+  white-space: nowrap;
+}
