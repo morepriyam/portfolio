@@ -107,10 +107,10 @@ html.dark {
   --color-hairline: #363940;
   --color-bar-muted: #7c818b;
   --color-stage-ring: #363940;
-  --color-stage: #26282d;
+  --color-stage: #34373e;
   --color-on-stage: #f4f4f5;
   --color-on-stage-2: #a3a8b1;
-  --color-screen-edge: rgb(255 255 255 / 0.18);
+  --color-screen-edge: rgb(255 255 255 / 0.3);
   --color-trim-ink: #f7c600;
   --color-trim-wash: rgb(247 198 0 / 0.08);
   --color-surface: #1d1f23;
