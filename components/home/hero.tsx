@@ -25,8 +25,8 @@ export function Today() {
     <p className="today glass">
       <span className="today-dot" aria-hidden="true" />
       <span>
-        <strong>Open to work.</strong> Full-time software engineering roles in the US, and open to
-        relocating.
+        <strong>Open to work.</strong> Full-time software engineering roles in the US, open to
+        relocating. I’m on F-1 OPT and will need H-1B sponsorship later.
       </span>
     </p>
   );

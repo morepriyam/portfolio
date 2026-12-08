@@ -12,8 +12,8 @@ export function About() {
           servers behind it just as much. I’m also interested in DevOps and security.
         </p>
         <p>
-          I studied and did my first two internships in Mumbai, then came to Fort Wayne in 2024 for
-          my master’s. Outside work I’m a computer science mentor for FRC robotics team 10411.
+          I grew up in Mumbai, studied and did my first two internships there, then came to Fort
+          Wayne in 2024 for my master’s. Outside work I’m a computer science mentor for FRC robotics team 10411.
         </p>
       </div>
     </section>

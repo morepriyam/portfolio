@@ -188,7 +188,8 @@ export const story: readonly StoryEntry[] = [
     summary: "Purdue University Fort Wayne. I was also vice-president of the Indian Student Association.",
   },
   {
-    when: "2025",
+    when: "Mar 2025",
+    datetime: "2025-03",
     title: "Rebuilt a chat product from one screenshot in 72 hours",
     summary: [
       "A hiring challenge. I shipped a real-time chat app with Next.js and Supabase, and it won the offer. ",
