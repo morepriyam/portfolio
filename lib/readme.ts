@@ -70,7 +70,7 @@ export type ReadmeCard = {
 export const readmeCards: readonly ReadmeCard[] = [
   {
     id: "pulse",
-    when: "2025–2026",
+    when: "2025 to now",
     kind: "app",
     title: "Pulse",
     line: "A video app I led at MIE, on the App Store and Google Play.",
