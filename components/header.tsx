@@ -75,7 +75,7 @@ export function Header() {
             GitHub
           </a>
           <a
-            href="https://docs.google.com/document/d/1-aEKPH0RKMUq6apDrPo1RJTDHTUvsNPBwZv0ynThahI/edit?usp=sharing"
+            href="/Priyam-More-Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs sm:text-sm md:text-base text-primary hover:text-primary/80 transition-colors font-medium flex items-center gap-1 sm:gap-1.5"

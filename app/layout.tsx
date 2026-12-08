@@ -10,11 +10,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://morepriyam.com"),
   title: {
     default:
-      "Priyam More - Software Engineer | React Native & Full-Stack Developer",
+      "Priyam More - Software Engineer | React Native, Swift, Kotlin, Node.js",
     template: "%s | Priyam More",
   },
   description:
-    "Software Engineer at Medical Informatics Engineering building Pulse. Creating mobile apps with React Native, Swift, and TypeScript. Full-stack web developer and open-source contributor. Master's in CS from Purdue University.",
+    "Software engineer. Led Pulse at Medical Informatics Engineering: a React Native app with native Swift and Kotlin video, on the App Store and Google Play. M.S. Computer Science, Purdue University Fort Wayne.",
   keywords: [
     "Priyam More",
     "Software Engineer",
@@ -24,8 +24,8 @@ export const metadata: Metadata = {
     "Swift Developer",
     "iOS Developer",
     "Node.js",
-    "Chicago Software Engineer",
-    "Purdue Computer Science",
+    "Fort Wayne Software Engineer",
+    "Purdue Fort Wayne Computer Science",
     "Pulse App",
     "Open Source Contributor",
     "Mobile App Developer",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     siteName: "Priyam More - Portfolio",
     title: "Priyam More - Software Engineer",
     description:
-      "Software Engineer building Pulse at Medical Informatics Engineering. React Native, Swift, and full-stack web development.",
+      "Led Pulse at Medical Informatics Engineering: React Native with native Swift and Kotlin video, and self-hosted uploads.",
     images: [
       {
         url: "/software-engineer-headshot.png",
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     creator: "@priyamrm",
     title: "Priyam More - Software Engineer",
     description:
-      "Building Pulse with React Native & Swift. Full-stack developer and open-source contributor.",
+      "Led Pulse: React Native with native Swift and Kotlin video, and self-hosted uploads.",
     images: ["/software-engineer-headshot.png"],
   },
   verification: {
@@ -90,7 +90,7 @@ const jsonLd = {
   image: "https://morepriyam.com/software-engineer-headshot.png",
   sameAs: [
     "https://github.com/morepriyam",
-    "https://linkedin.com/in/priyam-m",
+    "https://www.linkedin.com/in/morepriyam",
     "https://twitter.com/priyamrm",
   ],
   jobTitle: "Software Engineer",
@@ -101,12 +101,12 @@ const jsonLd = {
   },
   alumniOf: {
     "@type": "Organization",
-    name: "Purdue University",
+    name: "Purdue University Fort Wayne",
   },
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Chicago",
-    addressRegion: "IL",
+    addressLocality: "Fort Wayne",
+    addressRegion: "IN",
     addressCountry: "US",
   },
   email: "priyamrmore@gmail.com",
@@ -115,7 +115,7 @@ const jsonLd = {
     "TypeScript",
     "Swift",
     "Node.js",
-    "Full-Stack Development",
+    "Kotlin",
     "Mobile App Development",
     "iOS Development",
   ],

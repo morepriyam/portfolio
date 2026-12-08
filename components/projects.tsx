@@ -2,168 +2,80 @@ import { ExternalLink, Star } from "lucide-react";
 import { BackgroundBeams } from "./ui/background-beams";
 
 export function Projects() {
-  const projects = [
+  type Project = {
+    name: string;
+    description: string;
+    achievements?: string[];
+    technologies: string[];
+    link: string;
+    stars?: number;
+    featured: boolean;
+  };
+
+  const projects: Project[] = [
     {
-      name: "Pulse",
+      name: "Pulse and PulseVault (M.S. thesis)",
       description:
-        "Open-source React Native app for secure institutional knowledge sharing through short-form video. Features native Swift video concatenation with AVFoundation, segmented recording, hardware-accelerated processing, and cross-platform camera controls. Built with Expo and TypeScript.",
+        "Pulse is an open-source short-form video app for recording how procedures are done, on the App Store and Google Play. PulseVault is the self-hosted platform behind it, and the subject of my master's thesis (DOI 10.25394/PGS.32129356).",
       achievements: [
-        "Reduced video merge/export latency from 15s to 2-5s using hardware-accelerated Swift AVFoundation module",
-        "Automated iOS TestFlight releases with GitHub Actions, cutting release prep from ~2 hours to one-click",
-        "Migrated app from Meteor-Cordova to React Native, enabling stable cross-platform hold-to-record video capture",
+        "Resumable tus.io ingest, HLS streaming, and OAuth-tokenized access over PostgreSQL, deployed with Docker on Proxmox behind NGINX",
+        "Next.js console with Better Auth, API keys, and rate limiting, plus an offline-first SQLite/Drizzle draft library in the app",
+        "Thesis published under CC BY 4.0 and presented at the Innovation Summit",
       ],
-      technologies: [
-        "React Native",
-        "TypeScript",
-        "Swift",
-        "AVFoundation",
-        "Expo",
-        "Kotlin",
-      ],
-      link: "https://github.com/mieweb/pulse",
-      stars: 7,
+      technologies: ["React Native", "Expo", "Swift", "Fastify", "Next.js", "PostgreSQL", "Docker"],
+      link: "https://doi.org/10.25394/PGS.32129356",
       featured: true,
     },
     {
-      name: "Payments-App",
+      name: "pulse-editor",
       description:
-        "Peer-to-peer payment platform with secure transaction handling, user authentication, and real-time transaction processing using MongoDB and Express.",
+        "Video editing for React Native and Expo in Swift (AVFoundation) and Kotlin (Media3) as a Nitro module, with no FFmpeg. It replaced the FFmpeg-based editor in Pulse in October 2026.",
       achievements: [
-        "Processed 5K+ transactions during pilot while reducing latency by 35% with zero data leaks",
-        "Implemented JWT authentication and Redis + Recoil caching for secure and fast transactions",
-        "Built REST APIs with MongoDB integration for real-time payment processing",
+        "Joins 20 clips in under 6 seconds on the phone",
+        "Moved Pulse onto it one method at a time, tested on iPhone and Android devices (mieweb/pulse #240)",
       ],
-      technologies: [
-        "JavaScript",
-        "React",
-        "Node.js",
-        "MongoDB",
-        "Express",
-        "Docker",
-      ],
-      link: "https://github.com/morepriyam/Payments-App",
-      stars: 3,
+      technologies: ["Swift", "Kotlin", "AVFoundation", "Media3", "Nitro Modules", "TypeScript"],
+      link: "https://github.com/morepriyam/pulse-editor",
       featured: true,
+    },
+    {
+      name: "EHR Readmissions Mart",
+      description:
+        "Synthetic EHR data (Synthea) loaded into SQL Server, modeled as a Kimball star schema at one row per encounter, checked by a reconciliation script, and reported as a 30-day inpatient readmission dashboard in Metabase.",
+      technologies: ["SQL Server", "T-SQL", "Python", "Metabase", "Synthea"],
+      link: "https://github.com/morepriyam/ehr-readmissions-mart",
+      featured: true,
+    },
+    {
+      name: "Periskope Chat",
+      description:
+        "A hiring challenge: rebuild a chat product from one screenshot. I built a real-time chat app in 72 hours (Next.js, Supabase, Tailwind) and got the job offer.",
+      technologies: ["Next.js", "Supabase", "PostgreSQL", "Tailwind CSS", "TypeScript"],
+      link: "https://github.com/morepriyam/periskope-app",
+      featured: true,
+    },
+    {
+      name: "react-native-video-trim (open source)",
+      description:
+        "Merged fix (PR #134) for an iOS bug where portrait clips with a rotation tag were trimmed sideways.",
+      technologies: ["Swift", "AVFoundation", "React Native"],
+      link: "https://github.com/maitrungduc1410/react-native-video-trim/pull/134",
+      featured: false,
+    },
+    {
+      name: "open-ds.ai (open source)",
+      description:
+        "FRC Driver Station with MCP and AI: merged D-pad POV support and a compact virtual-gamepad layout.",
+      technologies: ["TypeScript"],
+      link: "https://github.com/horner/open-ds.ai",
+      featured: false,
     },
     {
       name: "AutoDocGPT",
       description:
-        "🤖 AI-powered GitHub Action that automates README generation for Next.js and React projects using OpenAI's GPT models. Streamlines documentation workflow with intelligent content generation, saving developers hours of manual documentation work.",
-      achievements: [
-        "Eliminated 100% manual documentation effort for project READMEs",
-        "Created GitHub Action that auto-generates project documentation using OpenAI and templates",
-        "Streamlined documentation workflow with intelligent content generation",
-      ],
-      technologies: [
-        "Python",
-        "OpenAI API",
-        "GitHub Actions",
-        "Docker",
-        "Bash",
-        "AI/ML",
-      ],
+        "Prototype GitHub Action (Dec 2024) that drafts a repository's README by sending its file structure and package.json to gpt-4o-mini in six section prompts.",
+      technologies: ["Docker", "GitHub Actions", "OpenAI API"],
       link: "https://github.com/morepriyam/AutoDocGPT",
-      stars: 1,
-      featured: true,
-    },
-    {
-      name: "FiBucks",
-      description:
-        "Full-stack expense manager with intuitive dashboard for tracking personal finances, categorizing expenses, and generating financial insights.",
-      achievements: [
-        "Boosted pilot user retention by 20% with intuitive dashboard and analytics features",
-        "Cut feature release time in half with modular UI architecture",
-        "Built expense management app with analytics, forecasting, and modular UI",
-      ],
-      technologies: ["TypeScript", "React", "Node.js"],
-      link: "https://github.com/morepriyam/FiBucks",
-      stars: 1,
-      featured: true,
-    },
-    {
-      name: "more-chess",
-      description:
-        "Real-time online multiplayer chess application with WebSocket integration, move validation, and game state management.",
-      achievements: [
-        "Built real-time online multiplayer chess application with WebSocket integration",
-        "Implemented move validation and game state management for seamless gameplay",
-        "Created responsive chess interface with modern UI/UX design",
-      ],
-      technologies: ["TypeScript", "React", "WebSockets", "Chess.js"],
-      link: "https://github.com/morepriyam/more-chess",
-      stars: 1,
-      featured: true,
-    },
-    {
-      name: "LMS",
-      description:
-        "Learning Management System for course delivery, student enrollment, and progress tracking with modern web technologies.",
-      technologies: ["TypeScript", "React", "Node.js"],
-      link: "https://github.com/morepriyam/lms",
-      stars: 1,
-      featured: false,
-    },
-    {
-      name: "Cereal-Analyzer-Vaadin",
-      description:
-        "Spring Boot MVC application with Vaadin frontend for analyzing cereal nutrition data and generating insights.",
-      technologies: ["Java", "Spring Boot", "Vaadin"],
-      link: "https://github.com/morepriyam/Cereal-Analyzer-Vaadin",
-      featured: false,
-    },
-    {
-      name: "content-calander",
-      description:
-        "Spring Boot REST API for managing content calendars with CRUD operations and scheduling capabilities.",
-      technologies: ["Java", "Spring Boot", "REST API"],
-      link: "https://github.com/morepriyam/content-calander",
-      featured: false,
-    },
-    {
-      name: "Course-Sell-App",
-      description:
-        "E-learning platform for selling and managing online courses with payment integration and user management.",
-      technologies: ["JavaScript", "React", "Node.js"],
-      link: "https://github.com/morepriyam/Course-Sell-App",
-      featured: false,
-    },
-    {
-      name: "PawMatch-FE",
-      description:
-        "Frontend for pet adoption platform connecting potential adopters with rescue organizations and shelters.",
-      technologies: ["TypeScript", "React", "Next.js"],
-      link: "https://github.com/morepriyam/PawMatch-FE",
-      stars: 1,
-      featured: false,
-    },
-    {
-      name: "store",
-      description:
-        "E-commerce platform for selling products online with shopping cart, checkout, and inventory management.",
-      technologies: ["TypeScript", "React", "Next.js"],
-      link: "https://github.com/morepriyam/store",
-      featured: false,
-    },
-    {
-      name: "codecontext.nvim",
-      description:
-        "Neovim plugin providing contextual code information and navigation enhancements for developers.",
-      technologies: ["Lua", "Neovim"],
-      link: "https://github.com/morepriyam/codecontext.nvim",
-      featured: false,
-    },
-    {
-      name: "analytics_in_retail",
-      description:
-        "Data science case study analyzing retail data with statistical methods and visualization techniques.",
-      technologies: [
-        "Python",
-        "Jupyter Notebook",
-        "Data Science",
-        "Statistics",
-      ],
-      link: "https://github.com/morepriyam/analytics_in_retail",
-      stars: 1,
       featured: false,
     },
   ];
@@ -218,12 +130,12 @@ export function Projects() {
                       <span>
                         {achievement
                           .split(
-                            /(\d+%|\d+K\+|\d+[a-z]+|\d+-\d+[a-z]|one-click|zero data leaks|100%)/
+                            /(under 6 seconds)/
                           )
                           .map((part, i) => {
                             if (
                               part.match(
-                                /\d+%|\d+K\+|\d+[a-z]+|\d+-\d+[a-z]|one-click|zero data leaks|100%/
+                                /under 6 seconds/
                               )
                             ) {
                               return (
@@ -314,7 +226,7 @@ export function Projects() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors text-base"
             >
-              View all 46 repositories on GitHub
+              More on GitHub
               <ExternalLink className="w-4 h-4" />
             </a>
           </div>

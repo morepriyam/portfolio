@@ -24,8 +24,8 @@ export function Footer() {
               Get in touch
             </h3>
             <p className="text-foreground/70 text-sm leading-relaxed max-w-md">
-              I&apos;m always open to discussing new projects, creative ideas,
-              or opportunities to be part of your vision.
+              Open to full-time software engineering roles in the US.
+              Email is the fastest way to reach me.
             </p>
           </div>
 
@@ -47,7 +47,7 @@ export function Footer() {
               <span>github.com/morepriyam</span>
             </a>
             <a
-              href="https://linkedin.com/in/priyam-m"
+              href="https://www.linkedin.com/in/morepriyam"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2.5 text-sm text-foreground/80 hover:text-primary transition-colors"
@@ -69,7 +69,7 @@ export function Footer() {
       </div>
 
       <div className="mt-10 pt-6 text-center text-sm text-muted-foreground">
-        <p>© 2025 Priyam More</p>
+        <p>© 2026 Priyam More</p>
       </div>
     </footer>
   );

@@ -2,74 +2,12 @@ import { BackgroundBeams } from "./ui/background-beams";
 
 export function Skills() {
   const skills = [
-    // Programming Languages
-    "Java",
-    "TypeScript",
-    "Python",
-    "SQL",
-    "Swift",
-
-    // Backend & APIs
-    "Spring Boot",
-    "Node.js",
-    "Express.js",
-    "REST",
-    "GraphQL",
-    "gRPC",
-    "JWT Auth",
-    "OAuth2",
-
-    // Cloud & Distributed Systems
-    "Docker",
-    "Kubernetes",
-    "AWS",
-    "EC2",
-    "S3",
-    "RDS",
-    "Lambda",
-    "VPC",
-    "IAM",
-    "Redis",
-    "Kafka",
-    "NGINX",
-
-    // Databases
-    "PostgreSQL",
-    "MongoDB",
-    "MySQL",
-    "Oracle",
-    "Prisma ORM",
-
-    // Frontend
-    "React",
-    "React Native",
-    "Next.js",
-    "HTML/CSS",
-    "Recoil",
-    "Redux",
-    "Tailwind CSS",
-
-    // DevOps & Tools
-    "GitHub Actions",
-    "GitLab CI/CD",
-    "Git",
-    "Neovim",
-    "OpenAI API",
-    "FFmpeg",
-    "Cloudflare Stream",
-
-    // Mobile & Platforms
-    "iOS Development",
-    "Android Development",
-    "TestFlight",
-    "EAS",
-
-    // Methodologies
-    "Microservices",
-    "System Design",
-    "Distributed Systems",
-    "Automated Testing",
-    "Agile/Scrum",
+    "TypeScript", "JavaScript", "Swift", "Kotlin", "Python", "Java", "SQL",
+    "React Native", "Expo", "AVFoundation", "Media3", "Nitro Modules", "VisionCamera", "Reanimated", "EAS", "TestFlight",
+    "React", "Next.js", "Node.js", "Fastify", "Express", "Spring Boot", "REST", "GraphQL", "TUS",
+    "PostgreSQL", "SQL Server", "MySQL", "MongoDB", "SQLite", "Prisma", "Drizzle", "pandas", "Metabase",
+    "AWS", "Docker", "Kubernetes", "GitHub Actions", "NGINX", "Proxmox", "Linux",
+    "OAuth2 / JWT", "Better Auth", "On-device Whisper", "OpenAI API",
   ];
 
   return (

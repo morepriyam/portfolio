@@ -24,21 +24,14 @@ export function About() {
 
           <div className="flex-1 order-2 md:order-1">
             <h2 className="font-serif text-xl md:text-2xl italic text-muted-foreground mb-8">
-              Software Engineer / Full-Stack Developer
+              Software Engineer / Mobile and Backend
             </h2>
 
             <div className="prose prose-lg max-w-none">
               <p className="text-foreground leading-relaxed mb-6">
-                I am a software engineer passionate about building scalable,
-                performant applications that solve real-world problems.
-                Currently based in Chicago, I recently completed my
-                Master&apos;s in Computer Science at Purdue University.
-              </p>
-
-              <p className="text-foreground leading-relaxed mb-6">
-                My journey in software engineering has taken me through diverse
-                challenges—from automating iOS releases and building
-                hardware-accelerated video processing modules at{" "}
+                I build React Native apps with native Swift and Kotlin video
+                code, and the Node.js servers they upload to. I&apos;m a
+                software engineering intern at{" "}
                 <a
                   href="https://www.mieweb.com/"
                   target="_blank"
@@ -47,35 +40,28 @@ export function About() {
                 >
                   Medical Informatics Engineering
                 </a>
-                , to architecting microservices infrastructure and building
-                course platforms serving thousands of daily users at Sparecode
-                Consulting.
+                , a healthcare IT company in Fort Wayne, Indiana, and I finished
+                my M.S. in Computer Science at Purdue University Fort Wayne in
+                May 2026.
               </p>
 
               <p className="text-foreground leading-relaxed mb-6">
-                I specialize in full-stack development with a focus on React
-                Native, Node.js, and cloud infrastructure. I&apos;ve migrated
-                legacy codebases to modern frameworks, optimized API latency by
-                20%, and containerized microservices to achieve 99.8% uptime. My
-                work spans mobile app development, backend optimization, CI/CD
-                automation, and building developer tools that improve team
-                productivity.
-              </p>
-
-              <p className="text-foreground leading-relaxed mb-6">
-                Beyond professional work, I&apos;m deeply interested in
-                AI-powered documentation tools, fintech applications, and
-                payment systems—areas I&apos;ve explored through personal
-                projects like AutoDocGPT, FiBucks, and a full-stack payments
-                application.
+                I led{" "}
+                <a
+                  href="https://github.com/mieweb/pulse"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary hover:underline"
+                >
+                  Pulse
+                </a>{" "}
+                from idea to the App Store and Google Play. Its server side
+                became my master&apos;s thesis.
               </p>
 
               <p className="text-foreground leading-relaxed">
-                I believe in writing clean, maintainable code and building
-                systems that are not just functional but delightful to use. When
-                I&apos;m not coding, you&apos;ll find me exploring new
-                technologies, contributing to open source, or diving deep into
-                system design patterns.
+                Open to full-time software engineering roles anywhere in
+                the US.
               </p>
             </div>
           </div>
