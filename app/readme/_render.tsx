@@ -47,7 +47,7 @@ function Phones({ c, images, shots, height }: { c: ReadmeColors; images: ReadmeI
           alt=""
           width={shotWidth}
           height={shotHeight}
-          style={{ borderRadius: 20, border: "2px solid rgba(255, 255, 255, 0.16)" }}
+          style={{ borderRadius: 20, border: `2px solid ${c.hairline}` }}
         />
       ))}
     </div>

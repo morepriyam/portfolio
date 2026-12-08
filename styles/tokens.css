@@ -7,9 +7,9 @@
   --color-ink-2: #565b64;
   --color-hairline: #d5d8de;
   --color-bar-muted: #7a808a;
-  --color-stage: #000000;
-  --color-on-stage: #f4f4f5;
-  --color-on-stage-2: #a1a3ab;
+  --color-stage: #e9ebee;
+  --color-on-stage: #16181c;
+  --color-on-stage-2: #565b64;
   --color-stage-ring: transparent;
   --color-trim: #f7c600;
   --color-trim-ink: #7a5f00;
@@ -17,7 +17,7 @@
   --color-surface: #ffffff;
   --surface-edge: rgb(22 24 28 / 0.08);
   --surface-shadow: 0 1px 2px rgb(22 24 28 / 0.04), 0 10px 30px -20px rgb(22 24 28 / 0.25);
-  --color-screen-edge: rgb(255 255 255 / 0.16);
+  --color-screen-edge: rgb(22 24 28 / 0.14);
   --color-focus: var(--color-ink);
 
   --font-ui: var(--font-golos), system-ui, sans-serif;
@@ -107,6 +107,10 @@ html.dark {
   --color-hairline: #363940;
   --color-bar-muted: #7c818b;
   --color-stage-ring: #363940;
+  --color-stage: #26282d;
+  --color-on-stage: #f4f4f5;
+  --color-on-stage-2: #a3a8b1;
+  --color-screen-edge: rgb(255 255 255 / 0.18);
   --color-trim-ink: #f7c600;
   --color-trim-wash: rgb(247 198 0 / 0.08);
   --color-surface: #1d1f23;

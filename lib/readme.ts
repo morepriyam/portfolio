@@ -30,9 +30,9 @@ export const readmeColors: Record<ReadmeTheme, ReadmeColors> = {
     trim: "#f7c600",
     trimInk: "#7a5f00",
     trimWash: "rgba(247, 198, 0, 0.14)",
-    stage: "#000000",
-    onStage: "#f4f4f5",
-    onStage2: "#a1a3ab",
+    stage: "#e9ebee",
+    onStage: "#16181c",
+    onStage2: "#565b64",
   },
   dark: {
     canvas: "#16171a",
@@ -44,9 +44,9 @@ export const readmeColors: Record<ReadmeTheme, ReadmeColors> = {
     trim: "#f7c600",
     trimInk: "#f7c600",
     trimWash: "rgba(247, 198, 0, 0.10)",
-    stage: "#000000",
+    stage: "#26282d",
     onStage: "#f4f4f5",
-    onStage2: "#a1a3ab",
+    onStage2: "#a3a8b1",
   },
 };
 
