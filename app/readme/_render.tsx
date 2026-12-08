@@ -108,7 +108,7 @@ const iconPaths: Record<ReadmeIcon, string[]> = {
 
 function Icon({ icon, color }: { icon: ReadmeIcon; color: string }) {
   return (
-    <svg width="34" height="34" viewBox="0 0 24 24">
+    <svg width="28" height="28" viewBox="0 0 24 24">
       {iconPaths[icon].map((d) => (
         <path
           key={d}
@@ -133,13 +133,13 @@ export function LinkImage({ c, link }: { c: ReadmeColors; link: ReadmeLink }) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          gap: 12,
+          gap: 10,
           borderRadius: 18,
           border: `2px solid ${c.hairline}`,
           background: c.surface,
           color: c.ink,
           fontFamily: "Golos Text",
-          fontSize: 32,
+          fontSize: 30,
           fontWeight: 400,
         }}
       >

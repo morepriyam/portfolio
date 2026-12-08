@@ -61,11 +61,11 @@ export type ReadmeIcon = "site" | "resume" | "linkedin" | "email" | "thesis";
 export type ReadmeLink = { id: ReadmeIcon; text: string; width: number };
 
 export const readmeLinks: readonly ReadmeLink[] = [
-  { id: "site", text: "morepriyam.com", width: 336 },
-  { id: "resume", text: "Resume", width: 212 },
-  { id: "linkedin", text: "LinkedIn", width: 232 },
-  { id: "email", text: "Email", width: 190 },
-  { id: "thesis", text: "Thesis", width: 200 },
+  { id: "site", text: "morepriyam.com", width: 314 },
+  { id: "resume", text: "Resume", width: 190 },
+  { id: "linkedin", text: "LinkedIn", width: 212 },
+  { id: "email", text: "Email", width: 168 },
+  { id: "thesis", text: "Thesis", width: 178 },
 ];
 
 export const readmeImageIds = ["profile", ...readmeLinks.map((link) => link.id)] as const;
