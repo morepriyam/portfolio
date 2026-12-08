@@ -7,153 +7,66 @@
 
 .stage {
   --color-focus: var(--color-on-stage);
-  padding: var(--space-3);
+  padding: var(--space-4);
   border-radius: var(--radius-panel);
   background: var(--color-stage);
   color: var(--color-on-stage);
   box-shadow: 0 0 0 1px var(--color-stage-ring);
-}
-
-.viewfinder {
-  display: flex;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  padding-inline-end: calc(100% - var(--slide-w));
-  list-style: none;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--space-4);
   scrollbar-width: none;
-  border-radius: var(--radius-media);
 }
 
-.viewfinder::-webkit-scrollbar {
+.stage::-webkit-scrollbar {
   display: none;
 }
 
-.viewfinder:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 4px;
+.stage:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
 }
 
-.slide {
-  flex: 0 0 var(--slide-w);
+.shots {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 46%;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shot {
+  min-inline-size: 0;
   scroll-snap-align: start;
-  scroll-margin: 0;
 }
 
-.slide img {
+.shot img {
+  display: block;
   inline-size: 100%;
   block-size: auto;
   aspect-ratio: 376 / 824;
   border-radius: var(--radius-media);
   background: var(--color-stage);
-}
-
-.slide img,
-.thumb img {
   outline: 1px solid var(--color-screen-edge);
   outline-offset: -1px;
 }
 
-.strip {
-  position: relative;
-  display: flex;
-  gap: var(--strip-gap);
-  margin-block-start: var(--space-4);
-}
-
-.thumb {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-1);
-  flex: none;
-  inline-size: var(--thumb-slot);
-  min-block-size: var(--target-min);
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-thumb);
-  background: none;
-  color: var(--color-on-stage-2);
-  cursor: pointer;
-}
-
-.thumb img {
-  inline-size: var(--thumb-w);
-  block-size: var(--thumb-h);
-  object-fit: cover;
-  border-radius: var(--radius-thumb);
-  opacity: 0.72;
-}
-
-.thumb[data-screen="recorder"] img {
-  object-position: 50% 88%;
-}
-
-.thumb[data-screen="captions"] img {
-  object-position: 50% 38%;
-}
-
-.thumb[data-screen="models"] img {
-  object-position: 50% 72%;
-}
-
-.thumb[data-screen="drafts"] img {
-  object-position: 50% 18%;
-}
-
-.thumb-name {
-  white-space: nowrap;
-  font-size: var(--text-caption);
-  line-height: var(--lh-caption);
-  font-weight: 600;
-}
-
-.thumb[aria-selected="true"] {
-  color: var(--color-on-stage);
-}
-
-.thumb[aria-selected="true"] img {
-  opacity: 1;
-}
-
-.thumb:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 5px;
-}
-
-.frame {
-  position: absolute;
-  inset-block-start: calc(-1 * var(--frame-border));
-  inset-inline-start: calc((var(--thumb-slot) - var(--thumb-w)) / 2 - var(--frame-border));
-  z-index: 1;
-  inline-size: calc(var(--thumb-w) + 2 * var(--frame-border));
-  block-size: calc(var(--thumb-h) + 2 * var(--frame-border));
-  border: var(--frame-border) solid var(--color-trim);
-  border-radius: var(--radius-frame);
-  pointer-events: none;
-  transform: translateX(calc(var(--active, 0) * (var(--thumb-slot) + var(--strip-gap))));
-}
-
-.panel {
-  margin-block-start: var(--space-4);
-}
-
-.panel-title {
+.shot-title {
+  margin-block-start: var(--space-3);
   font-size: var(--text-label);
   line-height: var(--lh-label);
-  font-weight: 600;
+  font-weight: 700;
   color: var(--color-on-stage);
 }
 
-.panel-text {
+.shot-text {
   margin-block-start: var(--space-1);
-  min-block-size: calc(4 * var(--lh-callout) * var(--text-callout));
-  font-size: var(--text-callout);
+  font-size: var(--text-caption);
   line-height: var(--lh-callout);
-  color: var(--color-on-stage);
+  color: var(--color-on-stage-2);
 }
 
 .stage-figure figcaption {
@@ -166,10 +79,6 @@
 .stage-figure .label {
   font-weight: 600;
   color: var(--color-ink);
-}
-
-.stage-figure .note {
-  margin-block-start: var(--space-1);
 }
 
 .stores {
@@ -190,97 +99,21 @@
   inline-size: auto;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .thumb:hover img {
-    opacity: 1;
-  }
-}
-
-@container stage (max-width: 299px) {
+@container stage (min-width: 480px) {
   .stage {
-    --strip-gap: var(--space-1);
-  }
-}
-
-@container stage (min-width: 560px) {
-  .stage {
-    display: grid;
-    grid-template-columns: var(--slide-w-wide) minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
-    column-gap: var(--space-7);
-    padding: var(--space-6);
+    padding: var(--space-5);
+    overflow: visible;
   }
 
-  .viewfinder {
-    grid-column: 1;
-    grid-row: 1 / span 2;
-    inline-size: var(--slide-w-wide);
-    gap: var(--space-4);
-    padding-inline-end: 0;
-  }
-
-  .slide {
-    flex-basis: var(--slide-w-wide);
-  }
-
-  .panel {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: start;
-    margin-block-start: 0;
-  }
-
-  .panel-title {
-    font-size: var(--text-title1);
-    line-height: var(--lh-title1);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-
-  .panel-text {
-    margin-block-start: var(--space-3);
-    min-block-size: 0;
-    font-size: var(--text-body);
-    line-height: var(--lh-body);
-  }
-
-  .strip {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: end;
-    margin: 0;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .frame {
-    transition: transform var(--dur-select) var(--ease-out);
-  }
-  .thumb img {
-    transition: opacity var(--dur-hover) var(--ease-out);
-  }
-  .thumb {
-    transition:
-      transform var(--dur-press) var(--ease-out),
-      color var(--dur-hover) var(--ease-out);
-  }
-  .thumb:active {
-    transform: scale(0.97);
-  }
-  .panel-text {
-    transition: opacity var(--dur-fade) var(--ease-out);
-    @starting-style {
-      opacity: 0;
-    }
+  .shots {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
   }
 }
 
 @media (forced-colors: active) {
-  .frame {
-    border-color: Highlight;
-  }
-  .slide img,
-  .thumb img {
+  .shot img {
     outline-color: CanvasText;
   }
 }

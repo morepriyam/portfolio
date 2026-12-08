@@ -1,18 +1,16 @@
 import type { StaticImageData } from "next/image";
 import ehrDashboard from "@/media/ehr-dashboard.jpg";
 import periskopeChat from "@/media/periskope-chat.jpg";
-import pulseCaptions from "@/media/pulse-captions.png";
-import pulseDrafts from "@/media/pulse-drafts.png";
-import pulseRecorder from "@/media/pulse-recorder.png";
 import type { BarChart } from "@/lib/charts";
+import { pulseRowFlow, type FlowDiagram } from "@/lib/flow";
 import type { Rich } from "@/lib/rich";
 import { site } from "@/lib/site";
 
 export type WorkShot = { image: StaticImageData; alt: string };
 
 export type WorkVisual =
-  | { kind: "window"; shot: WorkShot }
-  | { kind: "phones"; alt: string; shots: readonly WorkShot[] };
+  | { kind: "window"; shot: WorkShot; url?: string }
+  | { kind: "flow"; flow: FlowDiagram };
 
 export type WorkLink = { label: string; href: string };
 
@@ -41,7 +39,7 @@ export type StoryEntry = {
 };
 
 export const heroSentence =
-  "I ship mobile apps. At Medical Informatics Engineering I led Pulse to the App Store and Google Play, wrote its video engine, and built the uploads, server and iOS releases behind it.";
+  "I build mobile apps and the servers behind them. At Medical Informatics Engineering I led Pulse, a video app used inside MIE for procedural documentation, to the App Store and Google Play. I wrote its video engine and built its uploads, server and iOS releases.";
 
 export const workItems: readonly WorkItem[] = [
   {
@@ -51,24 +49,7 @@ export const workItems: readonly WorkItem[] = [
     external: false,
     kind: "case study",
     desc: "The app I led at MIE, and the self-hosted video server behind it that I designed for my M.S. thesis.",
-    visual: {
-      kind: "phones",
-      alt: "Three Pulse screens: the drafts list, the recorder and the captions editor.",
-      shots: [
-        {
-          image: pulseDrafts,
-          alt: "Pulse home screen in dark mode: a list of video drafts with clip counts and lengths.",
-        },
-        {
-          image: pulseRecorder,
-          alt: "Pulse recorder: a camera view with a record button and numbered clip thumbnails.",
-        },
-        {
-          image: pulseCaptions,
-          alt: "Pulse captions editor: a video preview with a highlighted word in the caption.",
-        },
-      ],
-    },
+    visual: { kind: "flow", flow: pulseRowFlow },
     links: [
       { label: "App Store", href: site.appStore },
       { label: "Google Play", href: site.googlePlay },
@@ -82,12 +63,12 @@ export const workItems: readonly WorkItem[] = [
     external: false,
     noTranslate: true,
     kind: "case study",
-    desc: "A video engine for React Native in Swift and Kotlin, with no FFmpeg. It replaced Pulse’s old editor and joins 20 clips in under 6 seconds on the phone.",
+    desc: "A video engine for React Native in Swift and Kotlin that replaced Pulse’s FFmpeg editor. A release build joins 20 clips in 5.8 seconds on a Galaxy S24 Ultra. The chart shows debug builds on both phones.",
     chart: {
       title:
         "Joining 20 clips, debug builds. On a Galaxy S24 Ultra pulse-editor took 8.6 seconds and RNVT took 23.2. On an iPhone 17 Pro Max pulse-editor took 1.6 seconds and RNVT took 1.2, because pulse-editor re-encodes the audio to keep joins in sync.",
       caption:
-        "Join 20 clips, debug builds. On the iPhone it is slower, because it re-encodes audio to keep joins in sync.",
+        "Join 20 clips, debug builds, slower of two runs, 13 Oct 2026. On the iPhone it is slower, because it re-encodes audio to keep joins in sync.",
       max: 23.2,
       bars: [
         { label: "Galaxy S24 Ultra, pulse-editor", value: 8.6, text: "8.6 s", tone: "strong" },
@@ -123,7 +104,7 @@ export const workItems: readonly WorkItem[] = [
     desc: "Two upload bugs behind our proxy: interrupted uploads restarted from zero, and the rest ran near 0.6 MB/s. I reproduced both in Docker, and the maintainers’ fix took uploads to 15 to 20 MB/s.",
     chart: {
       title: "Uploads ran at about 0.6 MB/s before the fix and 15 to 20 MB/s after it.",
-      caption: "Upload speed behind the proxy.",
+      caption: "Upload speed behind the proxy, before and after the maintainers’ fix.",
       max: 20,
       bars: [
         { label: "Before the fix", value: 0.6, text: "0.6 MB/s", tone: "muted" },
@@ -145,22 +126,18 @@ export const workItems: readonly WorkItem[] = [
         image: periskopeChat,
         alt: "Periskope Chat demo: an inbox of labeled conversations on the left and an open chat on the right, with green sent messages explaining the Supabase stack.",
       },
+      url: "periskope.morepriyam.com",
     },
     links: [{ label: "Source on GitHub", href: "https://github.com/morepriyam/periskope-app" }],
   },
 ];
 
 export const alsoMerged: Rich = [
-  "An iOS fix for portrait clips that trimmed sideways in ",
-  {
-    text: "react-native-video-trim",
-    href: "https://github.com/maitrungduc1410/react-native-video-trim/pull/134",
-  },
-  ", D-pad support for the virtual gamepad in ",
+  "D-pad support for the virtual gamepad in ",
   { text: "open-ds.ai", href: "https://github.com/horner/open-ds.ai/pull/2" },
-  ", and a reusable iOS release workflow for ",
-  { text: "MIE’s shared actions", href: "https://github.com/mieweb/actions/pull/1" },
-  ".",
+  ", and robot code for ",
+  { text: "FRC team 10411", href: "https://github.com/BioNanomics/wayne-rufus-10411/pull/2" },
+  ", the team I mentor.",
 ];
 
 export const story: readonly StoryEntry[] = [
@@ -229,7 +206,7 @@ export const story: readonly StoryEntry[] = [
     datetime: "2026-10",
     title: "Replaced Pulse’s video editor with my own engine",
     summary: [
-      "pulse-editor, in Swift and Kotlin, joins 20 clips in under 6 seconds on the phone. ",
+      "pulse-editor, my video engine in Swift and Kotlin, took the place of the FFmpeg editor. ",
       { text: "Read the case study", href: "/work/pulse-editor" },
       ".",
     ],

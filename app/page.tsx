@@ -21,11 +21,11 @@ export default function Home() {
         <div className="hero-row">
           <Hero />
           <Stage
-            screens={["recorder", "captions", "models", "drafts"]}
+            screens={["recorder", "captions", "models"]}
             priority
             caption={
               <>
-                Pulse on iPhone, from my screenshots for the app’s website. The demo footage is{" "}
+                Pulse on iPhone, in my own screenshots. The demo footage is{" "}
                 <cite>Big Buck Bunny</cite> (Blender Foundation, CC BY 3.0).
               </>
             }

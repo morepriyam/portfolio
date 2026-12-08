@@ -34,24 +34,42 @@ body::before {
   }
 }
 
+.surface {
+  background: var(--color-surface);
+  border: 1px solid var(--surface-edge);
+  box-shadow: var(--surface-shadow);
+}
+
 .disclosure {
   margin-block-start: var(--space-3);
 }
 
 .disclosure > summary {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   min-block-size: var(--target-min);
-  padding-inline: var(--space-3);
-  margin-inline-start: calc(-1 * var(--space-3));
-  border-radius: var(--radius-control);
+  padding-inline: var(--space-4);
+  border-radius: 999px;
   font-size: var(--text-callout);
   line-height: var(--lh-callout);
   font-weight: 600;
   color: var(--color-ink);
   cursor: pointer;
   list-style: none;
+}
+
+.disclosure > summary::before {
+  content: "";
+  position: absolute;
+  inset-block: 5px;
+  inset-inline: 0;
+  z-index: -1;
+  border: 1px solid var(--color-hairline);
+  border-radius: 999px;
+  background: var(--color-surface);
 }
 
 .disclosure > summary::-webkit-details-marker {
@@ -72,15 +90,15 @@ body::before {
 }
 
 .disclosure-body {
-  padding-block: var(--space-1) var(--space-2);
+  padding-block: var(--space-3) var(--space-2);
   font-size: var(--text-callout);
   line-height: var(--lh-callout);
   color: var(--color-ink-2);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .disclosure > summary:hover {
-    background: var(--glass-press);
+  .disclosure > summary:hover::before {
+    border-color: var(--color-ink-2);
   }
 }
 
@@ -88,10 +106,6 @@ body::before {
   .disclosure-icon {
     transition: transform var(--dur-select) var(--ease-out);
   }
-}
-
-html.dark .nav {
-  background: rgb(33 35 39 / 0.74);
 }
 
 html.dark .stage {
@@ -102,4 +116,24 @@ html.dark .stage {
     inset 0 1px 0 rgb(255 255 255 / 0.08),
     0 0 0 1px rgb(255 255 255 / 0.09),
     0 24px 60px -24px rgb(0 0 0 / 0.8);
+}
+
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .disclosure {
+      interpolate-size: allow-keywords;
+    }
+
+    .disclosure::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size var(--dur-select) var(--ease-out),
+        content-visibility var(--dur-select) allow-discrete;
+    }
+
+    .disclosure[open]::details-content {
+      block-size: auto;
+    }
+  }
 }

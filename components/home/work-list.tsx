@@ -56,6 +56,12 @@ function SubLinks({ links }: { links: readonly WorkLink[] }) {
   );
 }
 
+function asideKind(item: WorkItem) {
+  if (item.visual?.kind === "flow") return "wide";
+  if (item.chart || item.visual) return "side";
+  return undefined;
+}
+
 function Aside({ item }: { item: WorkItem }) {
   if (item.chart) return <MiniBars {...item.chart} />;
   if (item.visual) return <WorkVisual visual={item.visual} />;
@@ -68,17 +74,13 @@ export function WorkList({ items, also }: WorkListProps) {
       <span id="newtab-hint" hidden>
         opens in a new tab
       </span>
-      <SectionHead
-        id="work-h"
-        title="Selected work"
-        intro="Five things I built, each with the screens, numbers or code to back it up."
-      />
-      <ul className="grouped glass work-rows" role="list">
+      <SectionHead id="work-h" title="Selected work" />
+      <ul className="grouped surface work-rows" role="list">
         {items.map((item) => (
           <li
             className="row work-row"
             key={item.href}
-            data-aside={item.chart || item.visual ? "" : undefined}
+            data-aside={asideKind(item)}
           >
             <When item={item} />
             <span className="kind">{item.kind}</span>
@@ -94,7 +96,7 @@ export function WorkList({ items, also }: WorkListProps) {
         ))}
       </ul>
       <div className="also">
-        <Disclosure label="Also merged in three other projects">
+        <Disclosure label="Also merged in two other projects">
           <p>
             <RichText value={also} />
           </p>

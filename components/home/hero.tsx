@@ -22,7 +22,7 @@ export function Hero() {
 
 export function Today() {
   return (
-    <p className="today glass">
+    <p className="today">
       <span className="today-dot" aria-hidden="true" />
       <span>
         <strong>Open to work.</strong> Full-time software engineering roles in the US, open to

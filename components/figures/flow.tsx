@@ -3,12 +3,12 @@ import type { FlowDiagram } from "@/lib/flow";
 export function Flow({ caption, steps }: FlowDiagram) {
   const compact = steps.every((step) => !step.note);
   return (
-    <figure className="flow-figure">
-      <ol className={compact ? "flow flow-compact" : "flow"}>
+    <figure className="pipeline-figure">
+      <ol className={compact ? "pipeline pipeline-compact" : "pipeline"}>
         {steps.map((step) => (
-          <li key={step.label} className="flow-step" data-accent={step.accent ? "" : undefined}>
-            <span className="flow-label">{step.label}</span>
-            {step.note ? <span className="flow-note">{step.note}</span> : null}
+          <li key={step.label} className="pipeline-step" data-accent={step.accent ? "" : undefined}>
+            <span className="pipeline-label">{step.label}</span>
+            {step.note ? <span className="pipeline-note">{step.note}</span> : null}
           </li>
         ))}
       </ol>

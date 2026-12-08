@@ -15,10 +15,10 @@ export const pulseFlow: FlowDiagram = {
 export const pulseVaultFlow: FlowDiagram = {
   caption: "PulseVault, the design in my thesis. Video never leaves servers the organization controls.",
   steps: [
-    { label: "Phone", note: "Paired by QR code, with a scoped token in the keychain" },
+    { label: "Phone", note: "Paired by QR code, with its access token in the keychain" },
     { label: "nginx edge", note: "The one door in from the internet" },
     { label: "PulseVault", note: "Fastify server that takes resumable uploads" },
-    { label: "Storage", note: "On the organization’s servers, behind a zero-trust gateway", accent: true },
+    { label: "Storage", note: "On the organization’s servers. A zero-trust gateway guards PostgreSQL", accent: true },
   ],
 };
 
@@ -30,5 +30,25 @@ export const ehrFlow: FlowDiagram = {
     { label: "Star schema" },
     { label: "Reconciliation" },
     { label: "Metabase", accent: true },
+  ],
+};
+
+export const pulseRowFlow: FlowDiagram = {
+  caption: "Where a Pulse video goes. I designed PulseVault for my thesis.",
+  steps: [
+    { label: "Pulse app", note: "Records and captions on the phone" },
+    { label: "nginx edge", note: "TUS uploads that resume" },
+    { label: "PulseVault", note: "My thesis design", accent: true },
+    { label: "Viewers", note: "HLS streams, OAuth tokens" },
+  ],
+};
+
+export const uploadsFlow: FlowDiagram = {
+  caption: "The path of one upload, and where each cause sat.",
+  steps: [
+    { label: "Phone", note: "TUS client sends the video in PATCH requests over HTTP/2" },
+    { label: "nginx edge", note: "Cause two: a 64 KB HTTP/2 window, refilled once per round trip", accent: true },
+    { label: "ModSecurity", note: "Cause one: read each whole body before passing it on", accent: true },
+    { label: "Upload server", note: "Fastify with TUS, fast with nothing in front of it" },
   ],
 };
