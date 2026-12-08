@@ -1,6 +1,20 @@
+import type { StaticImageData } from "next/image";
+import ehrDashboard from "@/media/ehr-dashboard.jpg";
+import periskopeChat from "@/media/periskope-chat.jpg";
+import pulseCaptions from "@/media/pulse-captions.png";
+import pulseDrafts from "@/media/pulse-drafts.png";
+import pulseRecorder from "@/media/pulse-recorder.png";
 import type { BarChart } from "@/lib/charts";
 import type { Rich } from "@/lib/rich";
 import { site } from "@/lib/site";
+
+export type WorkShot = { image: StaticImageData; alt: string };
+
+export type WorkVisual =
+  | { kind: "window"; shot: WorkShot }
+  | { kind: "phones"; shots: readonly WorkShot[] };
+
+export type WorkLink = { label: string; href: string };
 
 export type WorkItem = {
   when: string;
@@ -9,9 +23,11 @@ export type WorkItem = {
   href: string;
   external: boolean;
   noTranslate?: boolean;
-  kind: "case study" | "write-up" | "repository";
+  kind: "case study" | "write-up" | "repository" | "live demo";
   desc: string;
   chart?: BarChart;
+  visual?: WorkVisual;
+  links?: readonly WorkLink[];
 };
 
 export type HistoryRow = { when: string; what: string; desc?: Rich };
@@ -65,6 +81,27 @@ export const workItems: readonly WorkItem[] = [
     external: false,
     kind: "case study",
     desc: "The app I led at MIE, and the self-hosted video server behind it that I designed for my M.S. thesis.",
+    visual: {
+      kind: "phones",
+      shots: [
+        {
+          image: pulseDrafts,
+          alt: "Pulse home screen in dark mode: a list of video drafts with clip counts and lengths.",
+        },
+        {
+          image: pulseRecorder,
+          alt: "Pulse recorder: a camera view with a record button and numbered clip thumbnails.",
+        },
+        {
+          image: pulseCaptions,
+          alt: "Pulse captions editor: a video preview with a highlighted word in the caption.",
+        },
+      ],
+    },
+    links: [
+      { label: "App Store", href: site.appStore },
+      { label: "Google Play", href: site.googlePlay },
+    ],
   },
   {
     when: "Sep 2026",
@@ -74,15 +111,30 @@ export const workItems: readonly WorkItem[] = [
     external: true,
     kind: "repository",
     desc: "Synthetic patient records loaded into SQL Server, modeled as a star schema, checked by a reconciliation script and reported as a 30-day readmission dashboard.",
+    visual: {
+      kind: "window",
+      shot: {
+        image: ehrDashboard,
+        alt: "Metabase dashboard titled Inpatient readmissions: a 17.8% 30-day readmission rate, a monthly rate line chart, a bar chart by organization and a table by month.",
+      },
+    },
   },
   {
     when: "Mar 2025",
     datetime: "2025-03",
     title: "Periskope Chat",
-    href: "https://github.com/morepriyam/periskope-app",
+    href: "https://periskope.morepriyam.com",
     external: true,
-    kind: "repository",
-    desc: "A hiring challenge: rebuild a chat product from one screenshot. I shipped a real-time chat app with Next.js and Supabase in 72 hours and got the offer.",
+    kind: "live demo",
+    desc: "A hiring challenge: rebuild a chat product from one screenshot. I shipped a real-time chat app with Next.js and Supabase in 72 hours and got the offer. The demo signs you in with one click.",
+    visual: {
+      kind: "window",
+      shot: {
+        image: periskopeChat,
+        alt: "Periskope Chat demo: an inbox of labeled conversations on the left and an open chat on the right, with green sent messages explaining the Supabase stack.",
+      },
+    },
+    links: [{ label: "Source on GitHub", href: "https://github.com/morepriyam/periskope-app" }],
   },
 ];
 
