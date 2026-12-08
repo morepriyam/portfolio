@@ -4,15 +4,15 @@ import { SectionHead } from "@/components/home/section-head";
 
 export function Principles() {
   return (
-    <section className="section split" aria-labelledby="how-h">
+    <section className="section" aria-labelledby="how-h">
       <SectionHead
         id="how-h"
         title="How I work"
-        intro="Six principles I work by, and the work each one came from."
+        intro="Six habits, and the work each one came from."
       />
-      <ol className="principles">
-        <li>
-          <p className="principle">Reproduce it before fixing it.</p>
+      <ul className="principles">
+        <li className="principle-card glass">
+          <h3 className="principle">Reproduce it before fixing it.</h3>
           <p className="principle-text">
             Uploads to our self-hosted video server kept restarting from zero, so I{" "}
             <Link href="/writing/uploads">rebuilt the edge stack in Docker</Link> until the bug showed
@@ -21,16 +21,16 @@ export function Principles() {
             reproduction.
           </p>
         </li>
-        <li>
-          <p className="principle">Build for the bad day.</p>
+        <li className="principle-card glass">
+          <h3 className="principle">Build for the bad day.</h3>
           <p className="principle-text">
             People record on phones with weak signal and get interrupted by calls. Pulse uploads over
             TUS and resume after signal drops and app restarts, and the recorder recovers from calls
             and app exits.
           </p>
         </li>
-        <li>
-          <p className="principle">Measure, then put the work in the right layer.</p>
+        <li className="principle-card glass">
+          <h3 className="principle">Measure, then put the work in the right layer.</h3>
           <p className="principle-text">
             Joining clips on the phone was slow, so I moved the work into native code:{" "}
             <Link href="/work/pulse-editor" translate="no">
@@ -40,8 +40,8 @@ export function Principles() {
             benchmarks on two phones are on its page.
           </p>
         </li>
-        <li>
-          <p className="principle">Automate anything I do twice.</p>
+        <li className="principle-card glass">
+          <h3 className="principle">Automate anything I do twice.</h3>
           <p className="principle-text">
             I moved iOS signing, builds and TestFlight uploads out of a manual checklist and into
             GitHub Actions, then made it a{" "}
@@ -51,15 +51,15 @@ export function Principles() {
             .
           </p>
         </li>
-        <li>
-          <p className="principle">Treat health data as a liability.</p>
+        <li className="principle-card glass">
+          <h3 className="principle">Treat health data as a liability.</h3>
           <p className="principle-text">
             PulseVault keeps video on servers the organization controls, gives each device a scoped
             token stored in the keychain, and puts a zero-trust gateway in front of the database.
           </p>
         </li>
-        <li>
-          <p className="principle">Fix it upstream.</p>
+        <li className="principle-card glass">
+          <h3 className="principle">Fix it upstream.</h3>
           <p className="principle-text">
             When a video-trim library rotated portrait clips sideways on iOS, I found the cause and{" "}
             <ExtLink href="https://github.com/maitrungduc1410/react-native-video-trim/pull/134">
@@ -68,7 +68,7 @@ export function Principles() {
             instead of patching around it in our app.
           </p>
         </li>
-      </ol>
+      </ul>
     </section>
   );
 }

@@ -6,7 +6,8 @@ import { site } from "@/lib/site";
 export function Footer() {
   return (
     <footer className="site-footer">
-      <div className="container footer-grid">
+      <div className="container">
+        <div className="footer-grid glass">
         <h2 className="sr-only">Contact</h2>
         <div className="footer-contact">
           <p className="footer-email">
@@ -31,6 +32,7 @@ export function Footer() {
               <ExtLink href="https://github.com/morepriyam/portfolio">Source on GitHub</ExtLink>
             </p>
           </div>
+        </div>
         </div>
       </div>
     </footer>

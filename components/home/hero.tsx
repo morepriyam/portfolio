@@ -22,9 +22,12 @@ export function Hero() {
 
 export function Today() {
   return (
-    <p className="today">
-      <strong>Today, December 2026:</strong> looking for a full-time software engineering role in
-      the US, open to relocating.
+    <p className="today glass">
+      <span className="today-dot" aria-hidden="true" />
+      <span>
+        <strong>Open to work.</strong> Full-time software engineering roles in the US, and open to
+        relocating.
+      </span>
     </p>
   );
 }

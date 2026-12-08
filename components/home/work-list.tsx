@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ExtLink } from "@/components/chrome/ext-link";
 import { RichText } from "@/components/chrome/rich-text";
 import { MiniBars } from "@/components/figures/mini-bars";
+import { Disclosure } from "@/components/controls/disclosure";
 import { SectionHead } from "@/components/home/section-head";
 import { WorkVisual } from "@/components/home/work-visual";
 import type { WorkItem, WorkLink } from "@/lib/home";
@@ -61,9 +62,9 @@ export function WorkList({ items, also }: WorkListProps) {
       <SectionHead
         id="work-h"
         title="Selected work"
-        intro="Two case studies, a write-up, a live demo and a repository, with the measurements, screens and code behind them."
+        intro="Five things I built, each with the screens, numbers or code to back it up."
       />
-      <ul className="grouped work-rows">
+      <ul className="grouped glass work-rows">
         {items.map((item) => (
           <li
             className="row work-row"
@@ -83,9 +84,13 @@ export function WorkList({ items, also }: WorkListProps) {
           </li>
         ))}
       </ul>
-      <p className="also">
-        <RichText value={also} />
-      </p>
+      <div className="also">
+        <Disclosure label="Also merged in three other projects">
+          <p>
+            <RichText value={also} />
+          </p>
+        </Disclosure>
+      </div>
     </section>
   );
 }

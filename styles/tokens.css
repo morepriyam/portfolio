@@ -61,6 +61,17 @@
   --radius-segment: 9px;
   --radius-thumb: 6px;
   --radius-frame: 9px;
+  --radius-card: 18px;
+
+  --glass-bg: rgb(255 255 255 / 0.58);
+  --glass-solid: #ffffff;
+  --glass-edge: rgb(22 24 28 / 0.09);
+  --glass-highlight: rgb(255 255 255 / 0.95);
+  --glass-shadow: 0 1px 2px rgb(22 24 28 / 0.04), 0 16px 40px -18px rgb(22 24 28 / 0.22);
+  --glass-press: rgb(255 255 255 / 0.62);
+  --glass-blur: blur(22px) saturate(1.6);
+  --glow-trim: rgb(247 198 0 / 0.3);
+  --glow-cool: rgb(86 91 100 / 0.16);
 
   --target-min: 44px;
   --segment-inset: 3px;
@@ -100,6 +111,14 @@ html.dark {
   --color-hairline: #363940;
   --color-bar-muted: #7c818b;
   --color-stage-ring: #363940;
+  --glass-bg: rgb(33 35 39 / 0.56);
+  --glass-solid: #212327;
+  --glass-edge: rgb(255 255 255 / 0.09);
+  --glass-highlight: rgb(255 255 255 / 0.08);
+  --glass-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 18px 44px -18px rgb(0 0 0 / 0.7);
+  --glass-press: rgb(255 255 255 / 0.06);
+  --glow-trim: rgb(247 198 0 / 0.13);
+  --glow-cool: rgb(150 158 170 / 0.1);
 }
 
 @media (min-width: 640px) {
