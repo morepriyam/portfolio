@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
-import { Masthead, Colophon, Ext, Figure } from "@/components/chrome";
-import { FlowWindow } from "@/components/flow-window";
+import { ExtLink } from "@/components/chrome/ext-link";
+import { Footer } from "@/components/chrome/footer";
+import { Masthead } from "@/components/chrome/masthead";
+import { Figure } from "@/components/figures/figure";
+import { FlowWindow } from "@/components/figures/flow-window";
 
 export const metadata: Metadata = {
   title: "Why uploads crawled behind our proxy",
@@ -16,27 +19,26 @@ const CF = "https://blog.cloudflare.com/delivering-http-2-upload-speed-improveme
 
 export default function Uploads() {
   return (
-    <div className="page">
+    <>
       <Masthead />
-      <main id="main" className="prose">
+      <main id="main" className="container article">
         <header className="article-head">
           <h1>Why uploads crawled behind our proxy</h1>
           <p className="meta">
-            July 2026. Filed as <Ext href={ISSUE}>opensource-server #395</Ext>.
+            July 2026. Filed as <ExtLink href={ISSUE}>opensource-server #395</ExtLink>.
+          </p>
+          <p className="lede">
+            Pulse uploads its videos with TUS, a protocol for uploads that can resume. Behind our edge
+            proxy they ran at about 0.6 MB/s, and an upload that dropped halfway started over from zero.
+            There were two separate causes. I reproduced both in Docker, and the maintainers shipped a
+            fix that brought uploads to <strong>15–20 MB/s, resuming where they stopped</strong>.
           </p>
         </header>
-
-        <p className="lede">
-          Pulse uploads its videos with TUS, a protocol for uploads that can resume. Behind our edge
-          proxy they ran at about 0.6 MB/s, and an upload that dropped halfway started over from zero.
-          There were two separate causes. I reproduced both in Docker, and the maintainers shipped a
-          fix that brought uploads to <mark>15&ndash;20 MB/s, resuming where they stopped</mark>.
-        </p>
 
         <h2>What we saw</h2>
         <p>
           The same Fastify upload server was fast with nothing in front of it. Behind the nginx proxy
-          of our self-hosted container platform, uploads didn&rsquo;t fail; they crawled. On a phone
+          of our self-hosted container platform, uploads didn’t fail; they crawled. On a phone
           that loses signal, a crawl turns into a failure. When an upload drops, the TUS client asks
           the server how many bytes arrived and continues from there. Ours kept answering zero.
         </p>
@@ -74,17 +76,17 @@ export default function Uploads() {
         <p>
           To rule out the app, I put the same proxy block in front of the same app and changed one
           line. Without <code>modsecurity on</code>, about 42 MB had arrived when I killed the upload.
-          With it, 0. Turning off ModSecurity&rsquo;s rule engine or its body access didn&rsquo;t help;
+          With it, 0. Turning off ModSecurity’s rule engine or its body access didn’t help;
           only <code>modsecurity off;</code> skips the read. Even a 1 MB body was held, so the problem
           only looked like a large-file problem.
         </p>
 
         <h2>Cause two: a 64 KB window</h2>
         <p>
-          With ModSecurity out of the way, the same upload over HTTP/1.1 ran at 6&ndash;17 MB/s, but
+          With ModSecurity out of the way, the same upload over HTTP/1.1 ran at 6–17 MB/s, but
           over HTTP/2 it stayed near 1 MB/s. HTTP/2 has flow control of its own. Each stream starts
-          with a 64 KB window (<Ext href={RFC}>RFC 9113, section 6.9.2</Ext>): after sending that much,
-          the sender has to wait for the receiver to grant more. Open-source nginx doesn&rsquo;t grow
+          with a 64 KB window (<ExtLink href={RFC}>RFC 9113, section 6.9.2</ExtLink>): after sending that much,
+          the sender has to wait for the receiver to grant more. Open-source nginx doesn’t grow
           that window when request buffering is off. So every round trip carries at most 64 KB, and
           the speed is 64 KB divided by the round-trip time.
         </p>
@@ -104,6 +106,7 @@ export default function Uploads() {
               little lower.
             </>
           }
+          note="It plays only while it is on screen, and it starts paused when reduced motion is on. Pause stops it at any time."
         >
           <FlowWindow />
         </Figure>
@@ -111,12 +114,12 @@ export default function Uploads() {
         <p>
           HTTP/1.1 escaped because it has no flow control of its own, and TCP grows its window as the
           connection warms up. Cloudflare hit the same limit and{" "}
-          <Ext href={CF}>wrote an autotuner for it</Ext>.
+          <ExtLink href={CF}>wrote an autotuner for it</ExtLink>.
         </p>
 
         <h2>The fix</h2>
         <p>
-          The maintainers removed ModSecurity from the proxy in <Ext href={FIX}>#423</Ext>. In
+          The maintainers removed ModSecurity from the proxy in <ExtLink href={FIX}>#423</ExtLink>. In
           detection-only mode it had been reading and scanning every request body while blocking
           nothing. They also raised the HTTP/2 and HTTP/3 request-body buffers:
         </p>
@@ -133,7 +136,7 @@ http3_stream_buffer_size 4m;`}</code>
             <>
               Bytes the server kept after a 100 MB <code>PATCH</code> was killed 5 seconds in, at a
               5 MB/s cap. About 26.2 MB is the most that could have arrived. From{" "}
-              <Ext href={ISSUE}>#395</Ext>.
+              <ExtLink href={ISSUE}>#395</ExtLink>.
             </>
           }
         >
@@ -173,7 +176,7 @@ http3_stream_buffer_size 4m;`}</code>
 
         <p>
           Interrupted uploads now keep their bytes and resume from the right offset, and HTTP/2 and
-          HTTP/3 match HTTP/1.1. In real use, uploads went from about 0.6 MB/s to 15&ndash;20 MB/s.
+          HTTP/3 match HTTP/1.1. In real use, uploads went from about 0.6 MB/s to 15–20 MB/s.
         </p>
 
         <h2>What I took from it</h2>
@@ -183,7 +186,7 @@ http3_stream_buffer_size 4m;`}</code>
             and the same test later confirmed the fix on the live host.
           </li>
           <li>
-            A setting in the config isn&rsquo;t the behavior. <code>proxy_request_buffering off</code>{" "}
+            A setting in the config isn’t the behavior. <code>proxy_request_buffering off</code>{" "}
             was there the whole time.
           </li>
           <li>
@@ -194,21 +197,21 @@ http3_stream_buffer_size 4m;`}</code>
         <h2>Sources</h2>
         <ol className="sources">
           <li>
-            <Ext href={ISSUE}>mieweb/opensource-server #395</Ext>: my report, the probe and the
+            <ExtLink href={ISSUE}>mieweb/opensource-server #395</ExtLink>: my report, the probe and the
             measurements.
           </li>
           <li>
-            <Ext href={FIX}>mieweb/opensource-server #423</Ext>: the fix, merged 24 July 2026.
+            <ExtLink href={FIX}>mieweb/opensource-server #423</ExtLink>: the fix, merged 24 July 2026.
           </li>
           <li>
-            <Ext href={RFC}>RFC 9113, section 6.9.2</Ext>: the HTTP/2 initial window size.
+            <ExtLink href={RFC}>RFC 9113, section 6.9.2</ExtLink>: the HTTP/2 initial window size.
           </li>
           <li>
-            <Ext href={CF}>Cloudflare, &ldquo;Delivering HTTP/2 upload speed improvements&rdquo;</Ext>.
+            <ExtLink href={CF}>Cloudflare, “Delivering HTTP/2 upload speed improvements”</ExtLink>.
           </li>
         </ol>
       </main>
-      <Colophon />
-    </div>
+      <Footer />
+    </>
   );
 }

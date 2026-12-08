@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
-import { Masthead, Colophon, Ext, Figure } from "@/components/chrome";
-import { Bench } from "@/components/bench";
+import { ExtLink } from "@/components/chrome/ext-link";
+import { Footer } from "@/components/chrome/footer";
+import { Masthead } from "@/components/chrome/masthead";
+import { Bench } from "@/components/figures/bench";
+import { Figure } from "@/components/figures/figure";
+import { InfoList } from "@/components/figures/info-list";
+import { iphone, s24, sync } from "@/lib/bench";
 
 export const metadata: Metadata = {
   title: "pulse-editor",
@@ -14,58 +19,39 @@ const BENCH = `${REPO}/blob/main/docs/benchmarks.md`;
 const PR240 = "https://github.com/mieweb/pulse/pull/240";
 const PR14 = `${REPO}/pull/14`;
 
-const s24 = [
-  { draft: "Join 3 clips (18 s)", a: 1.8, b: 3.8 },
-  { draft: "Join 20 clips (2 min)", a: 8.6, b: 23.2 },
-  { draft: "Join 20 clips (8 min)", a: 41.0, b: 81.2 },
-  { draft: "6 clips trimmed, rotated, cropped, sped up", a: 4.2, b: 8.2 },
-  { draft: "20 clips, 6 in other formats", a: 18.7, b: 32.5 },
-  { draft: "12 awkward imports (HDR, Opus, 120 fps)", a: 14.6, b: 25.6 },
-];
-
-const iphone = [
-  { draft: "Join 3 clips (18 s)", a: 0.397, b: 0.205 },
-  { draft: "Join 20 clips (2 min)", a: 1.6, b: 1.2 },
-  { draft: "Join 20 clips (8 min)", a: 7.5, b: 4.8 },
-  { draft: "6 clips trimmed, rotated, cropped, sped up", a: 3.2, b: 2.9 },
-  { draft: "20 clips, 6 in other formats", a: 18.6, b: 12.2 },
-  { draft: "12 awkward imports (HDR, Opus, 120 fps)", a: 15.8, b: 17.5 },
-];
-
 export default function PulseEditor() {
   return (
-    <div className="page">
+    <>
       <Masthead />
-      <main id="main" className="prose">
+      <main id="main" className="container article">
         <header className="article-head">
-          <h1>pulse-editor</h1>
+          <h1 translate="no">pulse-editor</h1>
           <p className="meta">2026. Swift, Kotlin and TypeScript. MIT license.</p>
+          <p className="lede">
+            A video engine for React Native and Expo, written in Swift on iOS and Kotlin on Android,
+            with no FFmpeg. It trims, joins, crops, rotates and changes speed, and previews a draft
+            as it will export. In October 2026 it replaced the FFmpeg-based editor in Pulse (
+            <ExtLink href={PR240}>pulse #240</ExtLink>).
+          </p>
         </header>
 
-        <p className="lede">
-          A video engine for React Native and Expo, written in Swift on iOS and Kotlin on Android,
-          with no FFmpeg. It trims, joins, crops, rotates and changes speed, and previews a draft as
-          it will export. In October 2026 it replaced the FFmpeg-based editor in Pulse (
-          <Ext href={PR240}>pulse #240</Ext>).
-        </p>
-
-        <dl className="facts">
-          <dt>Code</dt>
-          <dd>
-            <Ext href={REPO}>morepriyam/pulse-editor</Ext>
-          </dd>
-          <dt>iOS</dt>
-          <dd>AVFoundation</dd>
-          <dt>Android</dt>
-          <dd>Media3 Transformer</dd>
-          <dt>Bridge</dt>
-          <dd>Nitro Modules, typed from TypeScript</dd>
-          <dt>Measurements</dt>
-          <dd>
-            <Ext href={BENCH}>docs/benchmarks.md</Ext>, on an iPhone 17 Pro Max and a Galaxy S24
-            Ultra
-          </dd>
-        </dl>
+        <InfoList
+          rows={[
+            { term: "Code", detail: <ExtLink href={REPO}>morepriyam/pulse-editor</ExtLink> },
+            { term: "iOS", detail: "AVFoundation" },
+            { term: "Android", detail: "Media3 Transformer" },
+            { term: "Bridge", detail: "Nitro Modules, typed from TypeScript" },
+            {
+              term: "Measurements",
+              detail: (
+                <>
+                  <ExtLink href={BENCH}>docs/benchmarks.md</ExtLink>, on an iPhone 17 Pro Max and a
+                  Galaxy S24 Ultra
+                </>
+              ),
+            },
+          ]}
+        />
 
         <h2>Why build it</h2>
         <p>
@@ -90,8 +76,8 @@ export default function PulseEditor() {
           caption={
             <>
               Time to export a draft on a Galaxy S24 Ultra, debug build, 13 October 2026. Each row is
-              scaled to its slower engine. pulse-editor took 0.37 to 0.71 of RNVT&rsquo;s time on
-              every draft. A release build joins the 2-minute draft in 5.8 s.
+              scaled to its slower engine. pulse-editor took 0.37 to 0.71 of RNVT’s time on every
+              draft. A release build joins the 2-minute draft in 5.8 s.
             </>
           }
         >
@@ -121,8 +107,11 @@ export default function PulseEditor() {
           Copying the audio of each clip is fast, but each copy carries a little encoder padding. In
           browsers, which decode with FFmpeg, that drifted about 10 ms per clip. On iOS pulse-editor
           now re-encodes the audio of joined clips, so joins play in sync in browsers and on Apple
-          devices alike. On the 4-clip sync test, <mark>RNVT&rsquo;s join was 32 ms off in browsers and
-          pulse-editor&rsquo;s was 0.0 ms</mark>.
+          devices alike. On the 4-clip sync test,{" "}
+          <strong>
+            RNVT’s join was 32 ms off in browsers and pulse-editor’s was 0.0 ms
+          </strong>
+          .
         </p>
 
         <div className="table-wrap">
@@ -140,44 +129,31 @@ export default function PulseEditor() {
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <th scope="row">Join of 4 clips</th>
-                <td className="r">0.0 ms</td>
-                <td className="r">32.0 ms</td>
-              </tr>
-              <tr>
-                <th scope="row">Mixed 48 and 44.1 kHz audio</th>
-                <td className="r">0.1 ms</td>
-                <td className="r">32.0 ms</td>
-              </tr>
-              <tr>
-                <th scope="row">Rotated, cropped and trimmed</th>
-                <td className="r">0.0 ms</td>
-                <td className="r">26.7 ms</td>
-              </tr>
-              <tr>
-                <th scope="row">Trimmed starts</th>
-                <td className="r">0.0 ms</td>
-                <td className="r">27.4 ms</td>
-              </tr>
+              {sync.map((row) => (
+                <tr key={row.draft}>
+                  <th scope="row">{row.draft}</th>
+                  <td className="r">{row.editor}</td>
+                  <td className="r">{row.rnvt}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
-        <p className="muted" style={{ fontSize: "1rem", marginTop: "0.6rem" }}>
+        <p className="table-note">
           Worst audio offset over every flash and click. Under 33 ms, one frame, counts as in sync.
         </p>
 
         <h2>Bugs the phones found</h2>
         <ul>
           <li>
-            Android exports played 44 ms early on Apple players. Media3&rsquo;s muxer leaves out an
-            AAC sample group, so Apple players trimmed the encoder&rsquo;s start-up samples twice. Now
-            0.0 ms in both.
+            Android exports played 44 ms early on Apple players. Media3’s muxer leaves out an AAC
+            sample group, so Apple players trimmed the encoder’s start-up samples twice. Now 0.0 ms in
+            both.
           </li>
           <li>
             Some iOS exports lost frames when read by FFmpeg, which a server re-encode would then
-            keep. After <Ext href={PR14}>pulse-editor #14</Ext>, a 20-clip export went from 53 decode
-            errors to 0.
+            keep. After <ExtLink href={PR14}>pulse-editor #14</ExtLink>, a 20-clip export went from
+            53 decode errors to 0.
           </li>
           <li>
             Extracting audio on Android went one frame per codec round trip. Batching frames on
@@ -190,11 +166,11 @@ export default function PulseEditor() {
         </ul>
 
         <p>
-          <Ext href={BENCH}>The full tables</Ext> list every draft, both phones, debug and release
-          builds, and where pulse-editor is still slower.
+          <ExtLink href={BENCH}>The full tables</ExtLink> list every draft, both phones, debug and
+          release builds, and where pulse-editor is still slower.
         </p>
       </main>
-      <Colophon />
-    </div>
+      <Footer />
+    </>
   );
 }

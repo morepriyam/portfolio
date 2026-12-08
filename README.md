@@ -8,7 +8,7 @@ My personal site: what I've built, with the measurements and links behind it.
 - `/work/pulse`: Pulse and PulseVault, my M.S. thesis
 - `/resume.pdf`: one-page resume
 
-Built with Next.js 15 (App Router, all pages static), plain CSS and Newsreader. Light and dark follow the system, with a toggle. The share image is drawn by `app/opengraph-image.tsx`.
+Built with Next.js 15 (App Router, all pages static), plain CSS and Golos Text. Light and dark follow the system, with a control in the footer. The share image is drawn by `app/opengraph-image.tsx`.
 
 ```sh
 npm install
