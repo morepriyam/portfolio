@@ -31,7 +31,7 @@ export default function Pulse() {
             <span translate="no">Pulse</span> and <span translate="no">PulseVault</span>
           </h1>
           <p className="meta">
-            Medical Informatics Engineering, May 2025 to now. React Native, Expo, Swift, Kotlin,
+            Medical Informatics Engineering, May 2025 to December 2026. React Native, Expo, Swift, Kotlin,
             Node.js, PostgreSQL.
           </p>
           <p className="lede">

@@ -43,7 +43,7 @@ export const heroSentence =
 
 export const workItems: readonly WorkItem[] = [
   {
-    when: "2025 to now",
+    when: "2025–2026",
     title: "Pulse and PulseVault",
     href: "/work/pulse",
     external: false,
@@ -216,7 +216,7 @@ export const story: readonly StoryEntry[] = [
     datetime: "2026-12",
     title: "Looking for a full-time software engineering role",
     summary:
-      "426 merged pull requests across MIE’s repositories so far. I’m studying for the AWS Solutions Architect certification.",
+      "My MIE internship ended in December 2026, with 426 pull requests merged across its repositories. I’m studying for the AWS Solutions Architect certification.",
     now: true,
   },
 ];
