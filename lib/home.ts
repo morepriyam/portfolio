@@ -169,7 +169,7 @@ export const story: readonly StoryEntry[] = [
     datetime: "2024-10",
     title: "Built a research lab's website in a campus programming job",
     summary: [
-      "A part-time job as a computer programming consultant in Helmke Library: faculty and departments send requests, and CS graduate students build what they need. I worked with Dr. Arjun Sharma and built his chemistry research group's website: research, publications, people and teaching pages, and a contact form. ",
+      "A part-time job as a computer programming consultant in Helmke Library: faculty and departments send requests, and CS graduate students build what they need. I worked with Dr. Arjun Sharma and built his computational chemistry and biochemistry research group's website: research, publications, people and teaching pages, and a contact form. ",
       { text: "Source on GitHub", href: "https://github.com/morepriyam/thesharmalab" },
       ".",
     ],
