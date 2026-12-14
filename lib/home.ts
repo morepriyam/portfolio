@@ -161,8 +161,18 @@ export const story: readonly StoryEntry[] = [
   {
     when: "Aug 2024",
     datetime: "2024-08",
-    title: "Moved to Fort Wayne for an M.S. in computer science",
-    summary: "Purdue University Fort Wayne. I was also vice-president of the Indian Student Association.",
+    title: "Moved to the US for an M.S. in computer science",
+    summary: "Purdue University. I was also vice-president of the Indian Student Association.",
+  },
+  {
+    when: "Oct 2024",
+    datetime: "2024-10",
+    title: "Built a research lab's website in a campus programming job",
+    summary: [
+      "A part-time job as a computer programming consultant in Helmke Library: faculty and departments send requests, and CS graduate students build what they need. I worked with Dr. Arjun Sharma and built his chemistry research group's website: research, publications, people and teaching pages, and a contact form. ",
+      { text: "Source on GitHub", href: "https://github.com/morepriyam/thesharmalab" },
+      ".",
+    ],
   },
   {
     when: "Mar 2025",

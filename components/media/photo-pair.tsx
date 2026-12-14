@@ -14,7 +14,7 @@ export function PhotoPair() {
       <img {...left} alt={left.alt} className="photo photo-portrait" />
       <img {...right} alt={right.alt} className="photo photo-grad" />
       <figcaption>
-        Both photos are from May 12, 2026, my M.S. graduation day at Purdue Fort Wayne. The stole is
+        Both photos are from May 12, 2026, my M.S. graduation day at Purdue. The stole is
         the Indian flag.
       </figcaption>
     </figure>

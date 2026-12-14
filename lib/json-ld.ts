@@ -11,7 +11,7 @@ export const profileJsonLd = {
     url: site.url,
     jobTitle: "Software Engineer",
     sameAs: [site.github, site.linkedin],
-    alumniOf: { "@type": "CollegeOrUniversity", name: "Purdue University Fort Wayne" },
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Purdue University" },
     address: {
       "@type": "PostalAddress",
       addressLocality: "Fort Wayne",
