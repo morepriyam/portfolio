@@ -81,6 +81,7 @@ export function WorkList({ items, also }: WorkListProps) {
             className="row work-row"
             key={item.href}
             data-aside={asideKind(item)}
+            data-reveal=""
           >
             <When item={item} />
             <span className="kind">{item.kind}</span>

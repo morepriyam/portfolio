@@ -8,7 +8,7 @@ export function Principles() {
     <section className="section" aria-labelledby="how-h">
       <SectionHead id="how-h" title="How I work" />
       <ul className="principles" role="list">
-        <li className="principle-item">
+        <li className="principle-item" data-reveal="">
           <h3 className="principle">Reproduce it before fixing it.</h3>
           <p className="principle-text">
             Uploads to our self-hosted video server restarted from zero and crawled, so I{" "}
@@ -17,7 +17,7 @@ export function Principles() {
             The maintainers shipped the fixes from my reproduction.
           </p>
         </li>
-        <li className="principle-item">
+        <li className="principle-item" data-reveal="">
           <h3 className="principle">Build for the bad day.</h3>
           <p className="principle-text">
             People record on phones with weak signal and get interrupted by calls. Pulse uploads over
@@ -25,7 +25,7 @@ export function Principles() {
             <Link href="/work/pulse">the recorder keeps its clips</Link>.
           </p>
         </li>
-        <li className="principle-item">
+        <li className="principle-item" data-reveal="">
           <h3 className="principle">Measure, then put the work in the right layer.</h3>
           <p className="principle-text">
             Before{" "}
@@ -36,7 +36,7 @@ export function Principles() {
             output for lip sync. The results are on its page, including where it is slower.
           </p>
         </li>
-        <li className="principle-item">
+        <li className="principle-item" data-reveal="">
           <h3 className="principle">Automate anything I do twice.</h3>
           <p className="principle-text">
             I moved iOS signing, builds and TestFlight uploads into GitHub Actions, then made it a{" "}
@@ -46,7 +46,7 @@ export function Principles() {
             .
           </p>
         </li>
-        <li className="principle-item">
+        <li className="principle-item" data-reveal="">
           <h3 className="principle">Keep video on servers you control.</h3>
           <p className="principle-text">
             <ExtLink href={site.thesis}>PulseVault</ExtLink> keeps video on servers the organization
@@ -54,7 +54,7 @@ export function Principles() {
             keychain, and a zero-trust gateway guards PostgreSQL.
           </p>
         </li>
-        <li className="principle-item">
+        <li className="principle-item" data-reveal="">
           <h3 className="principle">Fix it upstream.</h3>
           <p className="principle-text">
             When a video-trim library rotated portrait clips sideways on iOS, I found the cause and{" "}

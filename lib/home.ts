@@ -1,6 +1,9 @@
 import type { StaticImageData } from "next/image";
 import ehrDashboard from "@/media/ehr-dashboard.jpg";
 import periskopeChat from "@/media/periskope-chat.jpg";
+import pulseDrafts from "@/media/pulse-drafts.png";
+import storyCampus from "@/media/story-campus.jpg";
+import storyLab from "@/media/story-lab.jpg";
 import type { BarChart } from "@/lib/charts";
 import { pulseRowFlow, type FlowDiagram } from "@/lib/flow";
 import type { Rich } from "@/lib/rich";
@@ -28,6 +31,13 @@ export type WorkItem = {
   links?: readonly WorkLink[];
 };
 
+export type StoryArtifact =
+  | { kind: "photo"; shot: WorkShot }
+  | { kind: "window"; shot: WorkShot; url: string }
+  | { kind: "phone"; shot: WorkShot }
+  | { kind: "bars"; chart: BarChart }
+  | { kind: "paper"; label: string; title: string; meta: string };
+
 export type StoryEntry = {
   when: string;
   datetime?: string;
@@ -35,6 +45,8 @@ export type StoryEntry = {
   summary: Rich;
   detailsLabel?: string;
   details?: readonly Rich[];
+  artifact?: StoryArtifact;
+  links?: readonly WorkLink[];
   now?: boolean;
 };
 
@@ -153,6 +165,18 @@ export const story: readonly StoryEntry[] = [
     title: "First two jobs, both in Mumbai",
     summary: "Data analysis at upGrad, then full-stack web work at Sparecode Consulting.",
     detailsLabel: "What I did at upGrad and Sparecode",
+    artifact: {
+      kind: "bars",
+      chart: {
+        title: "Page load on high-traffic pages at Sparecode: 3.5 seconds before, 1.9 seconds after.",
+        caption: "Page load on high-traffic pages at Sparecode.",
+        max: 3.5,
+        bars: [
+          { label: "Before", value: 3.5, text: "3.5 s", tone: "muted" },
+          { label: "After", value: 1.9, text: "1.9 s", tone: "strong" },
+        ],
+      },
+    },
     details: [
       "Data Analyst Intern, upGrad, Oct 2022 to Apr 2023. Combined more than 23,000 retail transactions and about 5,600 customer profiles into one pandas dataset, and ran statistical tests on more than 2,100 returns across four sales channels.",
       "Full Stack Developer, Sparecode Consulting, Jun to Dec 2023. Cut page load on high-traffic pages from 3.5 s to 1.9 s, and built a Next.js course platform for about 2,000 daily users.",
@@ -163,26 +187,42 @@ export const story: readonly StoryEntry[] = [
     datetime: "2024-08",
     title: "Moved to the US for an M.S. in computer science",
     summary: "Purdue University. I was also vice-president of the Indian Student Association.",
+    artifact: {
+      kind: "photo",
+      shot: { image: storyCampus, alt: "A brick and concrete campus building at Purdue under a blue sky, with trees in front." },
+    },
   },
   {
     when: "Oct 2024",
     datetime: "2024-10",
     title: "Built a research lab's website in a campus programming job",
-    summary: [
-      "A part-time job as a computer programming consultant in Helmke Library: faculty and departments send requests, and CS graduate students build what they need. I worked with Dr. Arjun Sharma and built his computational chemistry and biochemistry research group's website: research, publications, people and teaching pages, and a contact form. ",
-      { text: "Source on GitHub", href: "https://github.com/morepriyam/thesharmalab" },
-      ".",
-    ],
+    summary:
+      "A part-time job as a computer programming consultant in Helmke Library: faculty and departments send requests, and CS graduate students build what they need. I worked with Dr. Arjun Sharma and built his computational chemistry and biochemistry research group's website: research, publications, people and teaching pages, and a contact form.",
+    artifact: {
+      kind: "window",
+      url: "The Sharma Lab",
+      shot: {
+        image: storyLab,
+        alt: "The lab website's Research page: a heading, an intro paragraph and a card on protein-protein interactions with a molecular simulation image.",
+      },
+    },
+    links: [{ label: "Source", href: "https://github.com/morepriyam/thesharmalab" }],
   },
   {
     when: "Mar 2025",
     datetime: "2025-03",
     title: "Rebuilt a chat product from one screenshot in 72 hours",
-    summary: [
-      "A hiring challenge, and the real-time chat app won the offer. ",
-      { text: "Try the demo", href: "https://periskope.morepriyam.com" },
-      ".",
-    ],
+    summary:
+      "A hiring challenge, and the real-time chat app won the offer.",
+    artifact: {
+      kind: "window",
+      url: "periskope.morepriyam.com",
+      shot: {
+        image: periskopeChat,
+        alt: "Periskope Chat: a chat list on the left and an open conversation with green and white message bubbles.",
+      },
+    },
+    links: [{ label: "Live demo", href: "https://periskope.morepriyam.com" }],
   },
   {
     when: "May 2025",
@@ -190,6 +230,15 @@ export const story: readonly StoryEntry[] = [
     title: "Joined Medical Informatics Engineering",
     summary:
       "Software engineer on Pulse, an open-source video app.",
+    artifact: {
+      kind: "phone",
+      shot: { image: pulseDrafts, alt: "Pulse on iPhone: the drafts screen with saved video drafts." },
+    },
+    links: [
+      { label: "App Store", href: site.appStore },
+      { label: "Google Play", href: site.googlePlay },
+      { label: "Case study", href: "/work/pulse" },
+    ],
     detailsLabel: "What I built for Pulse",
     details: [
       "The segmented recorder, which recovers clips after a phone call or an app exit, and on-device Whisper captions with timing for each word.",
@@ -205,21 +254,35 @@ export const story: readonly StoryEntry[] = [
     when: "May 2026",
     datetime: "2026-05",
     title: "Graduated with a published thesis",
-    summary: [
-      "GPA 3.75. The thesis is the design of ",
-      { text: "PulseVault", href: site.thesis },
-      ", the self-hosted server Pulse uploads to.",
-    ],
+    summary:
+      "GPA 3.75. The thesis is the design of PulseVault, the self-hosted server Pulse uploads to.",
+    artifact: {
+      kind: "paper",
+      label: "M.S. thesis, 2026",
+      title: "PulseVault: A System-Design and Implementation Blueprint for Secure Institutional Procedural Knowledge Capture and Delivery",
+      meta: "Purdue University · DOI 10.25394/PGS.32129356",
+    },
+    links: [{ label: "Read the thesis", href: site.thesis }],
   },
   {
     when: "Oct 2026",
     datetime: "2026-10",
     title: "Replaced Pulse’s video editor with my own engine",
-    summary: [
-      "pulse-editor, my video engine in Swift and Kotlin, took the place of the FFmpeg editor. ",
-      { text: "Read the case study", href: "/work/pulse-editor" },
-      ".",
-    ],
+    summary:
+      "pulse-editor, my video engine in Swift and Kotlin, took the place of the FFmpeg editor.",
+    artifact: {
+      kind: "bars",
+      chart: {
+        title: "Joining 20 clips on a Galaxy S24 Ultra, debug builds: the FFmpeg editor took 23.2 seconds and pulse-editor took 8.6.",
+        caption: "Joining 20 clips on a Galaxy S24 Ultra, debug builds.",
+        max: 23.2,
+        bars: [
+          { label: "FFmpeg editor", value: 23.2, text: "23.2 s", tone: "muted" },
+          { label: "pulse-editor", value: 8.6, text: "8.6 s", tone: "strong" },
+        ],
+      },
+    },
+    links: [{ label: "Case study", href: "/work/pulse-editor" }],
   },
   {
     when: "Now",
@@ -227,6 +290,10 @@ export const story: readonly StoryEntry[] = [
     title: "Looking for a full-time software engineering role",
     summary:
       "I left MIE in December 2026, with 426 pull requests merged across its repositories. I’m studying for the AWS Solutions Architect certification.",
+    links: [
+      { label: "Email me", href: `mailto:${site.email}` },
+      { label: "Resume (PDF)", href: "/resume.pdf" },
+    ],
     now: true,
   },
 ];

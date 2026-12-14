@@ -1,5 +1,6 @@
 import { Footer } from "@/components/chrome/footer";
 import { Masthead } from "@/components/chrome/masthead";
+import { Reveal } from "@/components/chrome/reveal";
 import { About } from "@/components/home/about";
 import { Hero, Today } from "@/components/home/hero";
 import { Principles } from "@/components/home/principles";
@@ -38,6 +39,7 @@ export default function Home() {
         <About />
       </main>
       <Footer />
+      <Reveal />
     </>
   );
 }

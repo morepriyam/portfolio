@@ -14,6 +14,8 @@ import "@/styles/lists.css";
 import "@/styles/article.css";
 import "@/styles/figures.css";
 import "@/styles/glass.css";
+import "@/styles/story.css";
+import "@/styles/motion.css";
 
 const sans = Golos_Text({ subsets: ["latin"], variable: "--font-golos", display: "swap" });
 

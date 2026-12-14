@@ -168,83 +168,6 @@
   color: var(--color-ink-2);
 }
 
-.story {
-  max-inline-size: var(--wide);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.story-step {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  row-gap: var(--space-1);
-  padding-block: var(--space-5);
-  border-block-start: 1px solid var(--color-hairline);
-}
-
-.story-step:first-child {
-  border-block-start: 0;
-  padding-block-start: 0;
-}
-
-.story-step[data-now] {
-  margin-block-start: var(--space-2);
-  padding: var(--space-5);
-  border: 0;
-  border-radius: var(--radius-card);
-  background: var(--color-trim-wash);
-}
-
-.story-step[data-now]::before {
-  content: "";
-  position: absolute;
-  inset-block: var(--space-5);
-  inset-inline-start: 0;
-  inline-size: 3px;
-  border-radius: 0 2px 2px 0;
-  background: var(--color-trim-ink);
-}
-
-.story-when {
-  font-size: var(--text-callout);
-  line-height: var(--lh-callout);
-  font-weight: 600;
-  color: var(--color-ink-2);
-  font-variant-numeric: tabular-nums;
-}
-
-.story-step[data-now] .story-when {
-  color: var(--color-ink);
-}
-
-.story-summary {
-  margin-block-start: var(--space-1);
-  max-inline-size: var(--measure);
-  color: var(--color-ink-2);
-}
-
-.story-details {
-  display: grid;
-  row-gap: var(--space-2);
-  margin: 0;
-  padding-inline-start: 1.1em;
-  max-inline-size: var(--measure);
-}
-
-.story-resume {
-  margin-block-start: var(--space-5);
-  font-size: var(--text-label);
-  font-weight: 600;
-}
-
-.story-resume a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: var(--target-min);
-}
-
 .also {
   margin-block-start: var(--space-4);
   max-inline-size: var(--measure);
@@ -387,10 +310,6 @@
   .work-window {
     max-inline-size: none;
   }
-
-  .story-step[data-now] {
-    margin-inline: calc(-1 * var(--space-5));
-  }
 }
 
 @media (min-width: 1024px) {
@@ -464,21 +383,6 @@
     grid-column: 6 / 13;
     grid-row: 2;
     margin-block-start: 0;
-  }
-
-  .story-step {
-    grid-template-columns: 112px minmax(0, 1fr);
-    column-gap: var(--space-6);
-  }
-
-  .story-when {
-    padding-block-start: calc(
-      (var(--lh-title2) * var(--text-title2) - var(--lh-callout) * var(--text-callout)) / 2
-    );
-  }
-
-  .story-resume {
-    padding-inline-start: calc(112px + var(--space-6));
   }
 
   .footer-grid {
