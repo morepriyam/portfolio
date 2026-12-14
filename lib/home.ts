@@ -150,12 +150,12 @@ export const story: readonly StoryEntry[] = [
   },
   {
     when: "2022–2023",
-    title: "First two internships, both in Mumbai",
+    title: "First two jobs, both in Mumbai",
     summary: "Data analysis at upGrad, then full-stack web work at Sparecode Consulting.",
     detailsLabel: "What I did at upGrad and Sparecode",
     details: [
       "Data Analyst Intern, upGrad, Oct 2022 to Apr 2023. Combined more than 23,000 retail transactions and about 5,600 customer profiles into one pandas dataset, and ran statistical tests on more than 2,100 returns across four sales channels.",
-      "Software Engineering Intern (Full-Stack), Sparecode Consulting, Jun to Dec 2023. Cut page load on high-traffic pages from 3.5 s to 1.9 s, and built a Next.js course platform for about 2,000 daily users.",
+      "Full Stack Developer, Sparecode Consulting, Jun to Dec 2023. Cut page load on high-traffic pages from 3.5 s to 1.9 s, and built a Next.js course platform for about 2,000 daily users.",
     ],
   },
   {
@@ -179,7 +179,7 @@ export const story: readonly StoryEntry[] = [
     datetime: "2025-05",
     title: "Joined Medical Informatics Engineering",
     summary:
-      "Software engineering intern on Pulse, an open-source video app.",
+      "Software engineer on Pulse, an open-source video app.",
     detailsLabel: "What I built for Pulse",
     details: [
       "The segmented recorder, which recovers clips after a phone call or an app exit, and on-device Whisper captions with timing for each word.",
@@ -216,7 +216,7 @@ export const story: readonly StoryEntry[] = [
     datetime: "2026-12",
     title: "Looking for a full-time software engineering role",
     summary:
-      "My MIE internship ended in December 2026, with 426 pull requests merged across its repositories. I’m studying for the AWS Solutions Architect certification.",
+      "I left MIE in December 2026, with 426 pull requests merged across its repositories. I’m studying for the AWS Solutions Architect certification.",
     now: true,
   },
 ];
