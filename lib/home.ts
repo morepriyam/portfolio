@@ -196,7 +196,7 @@ export const story: readonly StoryEntry[] = [
     datetime: "2026-05",
     title: "Graduated with a published thesis",
     summary: [
-      "GPA 3.83. The thesis is the design of ",
+      "GPA 3.75. The thesis is the design of ",
       { text: "PulseVault", href: site.thesis },
       ", the self-hosted server Pulse uploads to.",
     ],
