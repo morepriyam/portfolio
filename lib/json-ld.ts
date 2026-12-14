@@ -14,7 +14,6 @@ export const profileJsonLd = {
     alumniOf: { "@type": "CollegeOrUniversity", name: "Purdue University" },
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Fort Wayne",
       addressRegion: "IN",
       addressCountry: "US",
     },
